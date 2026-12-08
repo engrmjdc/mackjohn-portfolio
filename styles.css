@@ -1,9 +1,10 @@
 :root {
-  color-scheme: light;
-  --ground: #ececec;
-  --paper: #fff;
-  --ink: #0e0e0e;
-  --muted: #505054;
+  color-scheme: dark;
+  --ground: #0b0b0d;
+  --paper: #161619;
+  --ink: #f4f4f5;
+  --muted: #a9a9b0;
+  --line: #28282d;
   --ease: cubic-bezier(.16, 1, .3, 1);
 }
 * { box-sizing: border-box; }
@@ -19,19 +20,31 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-
 .skip:focus { transform: none; }
 
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; max-width: 1220px; margin: 0 auto; }
-.box, .tile, .photo { border-radius: 22px; background: var(--paper); }
+.box, .tile, .photo { border-radius: 22px; background: var(--paper); border: 1px solid var(--line); }
 .box { padding: 28px; }
-.hero { grid-column: span 8; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 40px; background: var(--ink); color: #fff; }
-.hero p { max-width: 52ch; margin-top: 18px; color: #bdbdc2; }
+.hero { grid-column: span 8; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 40px; background: radial-gradient(120% 140% at 0% 0%, #2b2b31, #131316 60%); }
+.hero p { max-width: 52ch; margin-top: 18px; color: var(--muted); }
 .photo { grid-column: span 4; position: relative; min-height: 420px; overflow: hidden; }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); }
 
-.tile { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; min-height: 200px; padding: 28px; text-decoration: none; }
+.tile { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; min-height: 250px; padding: 28px; text-decoration: none; }
 .tile p { color: var(--muted); font-size: .95rem; }
 .wide { grid-column: span 7; }
 .narrow { grid-column: span 5; }
-.tile:hover, .tile:focus-visible { background: var(--ink); color: #fff; }
-.tile:hover p, .tile:focus-visible p { color: #bdbdc2; }
+.tile:hover, .tile:focus-visible { background: var(--ink); color: #0b0b0d; }
+.tile:hover p, .tile:focus-visible p { color: #45454b; }
+
+.art { display: flex; flex: 1; align-items: center; gap: 10px; min-height: 90px; margin-bottom: 12px; }
+.art i, .art b { display: block; }
+.checks { flex-wrap: wrap; align-content: center; }
+.checks i { width: 34px; height: 34px; border-radius: 50%; background: currentColor; }
+.bars { align-items: flex-end; }
+.bars i { flex: 1; max-width: 34px; height: var(--h); border-radius: 6px 6px 0 0; background: currentColor; transform-origin: bottom; }
+.art.days { display: grid; grid-template-columns: repeat(7, 22px); align-content: center; gap: 7px; }
+.days i { height: 22px; border-radius: 6px; background: currentColor; }
+.flow { gap: 0; }
+.flow i { width: 56px; height: 56px; border: 2px solid currentColor; border-radius: 16px; }
+.flow b { flex: 1; max-width: 90px; height: 2px; background: linear-gradient(90deg, transparent 35%, currentColor 50%, transparent 65%) 0 0 / 200% 100%, #5a5a61; }
 
 .contact { grid-column: span 4; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 .contact a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
@@ -41,7 +54,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-
 .details { grid-column: span 6; }
 .skills { grid-column: span 6; }
 .details h2, .skills h2 { margin-bottom: 12px; }
-details { border-top: 1px solid #dcdcdf; }
+details { border-top: 1px solid var(--line); }
 summary { min-height: 48px; padding: 12px 0; font-weight: 600; cursor: pointer; }
 details p { padding-bottom: 16px; color: var(--muted); }
 dt { margin-top: 14px; font-weight: 600; }
@@ -58,6 +71,12 @@ footer { max-width: 1220px; margin: 20px auto 0; color: var(--muted); font-size:
   .tile { transition: transform .35s var(--ease), background-color .35s, color .35s; }
   .tile:hover, .tile:focus-visible { transform: scale(1.025); }
   .photo img { transition: filter .6s, transform .9s var(--ease); }
+  .checks i, .days i { animation: blink 3s ease-in-out var(--d) infinite backwards; }
+  .bars i { animation: grow 4s ease-in-out var(--d) infinite; }
+  .flow b { animation: run 2s linear infinite; }
+  @keyframes blink { 0%, 100% { opacity: .18; } 50% { opacity: 1; } }
+  @keyframes grow { 0%, 100% { transform: scaleY(.55); } 50% { transform: scaleY(1); } }
+  @keyframes run { from { background-position: 100% 0, 0 0; } to { background-position: -100% 0, 0 0; } }
   @keyframes rise { from { opacity: 0; transform: translateY(26px); } }
 }
 @media (hover: hover) {
