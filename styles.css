@@ -26,20 +26,37 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .wrap { width: min(100% - 3.5rem, 76rem); margin-inline: auto; }
 
-.btn, .pause { appearance: none; font: inherit; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
-.btn { min-height: 3.125rem; padding: 0 1.5rem; border-radius: 99px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font-weight: 600; transition: background-color .25s, color .25s, transform .25s; }
-.btn:hover { background: var(--ink); color: var(--ground); transform: translateY(-2px); }
+.btn { appearance: none; font: inherit; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; position: relative; isolation: isolate; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+/* A fill rises from below on hover; the button lifts and presses down on click. */
+.btn { transition: color .45s var(--ease), border-color .45s var(--ease), transform .45s var(--ease), box-shadow .45s var(--ease); }
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--ink); transform: translateY(101%); transition: transform .5s var(--ease); }
+.btn:hover::before, .btn:focus-visible::before { transform: translateY(0); }
+.btn { min-height: 3.125rem; padding: 0 1.5rem; border-radius: 99px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font-weight: 600; }
+.btn:hover, .btn:focus-visible { color: var(--ground); transform: translateY(-2px); box-shadow: 0 10px 30px -12px rgba(255,255,255,.35); }
+.btn:active { transform: translateY(0) scale(.97); transition-duration: .12s; }
 .btn.solid { background: var(--ink); color: var(--ground); }
-.btn.solid:hover { background: #d4d4d8; }
-.pause { min-height: 2.75rem; padding: 0 1rem; border-radius: 99px; border: 1px solid #5a5a62; background: transparent; color: var(--ink); font-size: .875rem; }
+.btn.solid::before { background: #fff; }
+.btn.solid::after { content: "\2192"; display: inline-block; transition: transform .45s var(--ease); }
+.btn.solid:hover::after, .btn.solid:focus-visible::after { transform: translateX(4px); }
+/* Floating motion toggle: stays in the corner while you scroll. A ring turns while motion plays. */
+.pause { appearance: none; cursor: pointer; position: fixed; z-index: 20; right: 1.25rem; bottom: 1.25rem; width: 3.25rem; height: 3.25rem; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid #3a3a40; background: rgba(22,22,25,.72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--ink); box-shadow: 0 8px 28px -10px rgba(0,0,0,.8); transition: transform .45s var(--ease), background-color .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease); -webkit-tap-highlight-color: transparent; }
+.pause:hover, .pause:focus-visible { transform: scale(1.08); background: var(--ink); color: var(--ground); border-color: var(--ink); }
+.pause:active { transform: scale(.94); transition-duration: .12s; }
+.pause::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1.5px solid transparent; border-top-color: rgba(244,244,245,.75); border-right-color: rgba(244,244,245,.2); transition: opacity .35s; }
+.pause svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
+.pause .i-pause, .pause .i-play { transform-origin: 12px 12px; transition: opacity .3s var(--ease), transform .45s var(--ease); }
+.pause .i-play { opacity: 0; transform: scale(.4) rotate(-90deg); }
+.pause[aria-pressed="true"] .i-pause { opacity: 0; transform: scale(.4) rotate(90deg); }
+.pause[aria-pressed="true"] .i-play { opacity: 1; transform: none; }
+.pause[aria-pressed="true"]::after { opacity: 0; }
 .actions { display: flex; flex-wrap: wrap; gap: .875rem; }
 
 .hero { position: relative; overflow: hidden; background: radial-gradient(520px circle at var(--hx, 60%) var(--hy, 30%), rgba(255,255,255,.09), transparent 60%), var(--ground); }
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; padding-block: 1.5rem; }
 .top strong { font-size: 1.125rem; }
 .top nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.75rem; }
-.top nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-bottom: 0; background-size: 0% 1.5px, 0% 1.5px; background-position: 0 75%, 0 75%; }
-.top nav a:hover, .top nav a:focus-visible { background-size: 100% 1.5px, 0% 1.5px; }
+.top nav a:not(.btn) { display: inline-flex; align-items: center; min-height: 2.75rem; padding-bottom: 0; background-size: 0% 1.5px, 0% 1.5px; background-position: 0 75%, 0 75%; }
+.top nav a:not(.btn):hover, .top nav a:not(.btn):focus-visible { background-size: 100% 1.5px, 0% 1.5px; }
 .top nav:has(a:hover) a:not(:hover) { opacity: .55; }
 .hero-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 2.5rem 3.5rem; padding: 2.5rem 0 5.5rem; }
 .hero-copy { flex: 1 1 32rem; }
@@ -146,6 +163,7 @@ footer { padding-block: 1.5rem 2rem; color: var(--muted); font-size: .875rem; bo
 @keyframes scan { 0%, 100% { top: 2%; } 50% { top: 98%; } }
 @keyframes chip { from { opacity: 0; transform: translateY(12px) scale(.96); } }
 @keyframes pop { from { opacity: 0; transform: translateX(-12px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
 @keyframes slide { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: no-preference) {
   .scan { animation: scan 4.6s ease-in-out infinite; }
@@ -156,7 +174,8 @@ footer { padding-block: 1.5rem 2rem; color: var(--muted); font-size: .875rem; bo
   .bars i:nth-child(2) { animation-delay: .1s; } .bars i:nth-child(3) { animation-delay: .2s; } .bars i:nth-child(4) { animation-delay: .3s; } .bars i:nth-child(5) { animation-delay: .4s; } .bars i:nth-child(6) { animation-delay: .5s; }
   h1 span, .hero-copy p, .actions { animation: rise 1s var(--ease) both; }
   .hero-copy p { animation-delay: .5s; } .hero-copy .actions { animation-delay: .65s; }
-  body.paused .scan, body.paused .run { animation-play-state: paused; }
+  .pause::after { animation: spin 2.4s linear infinite; }
+  body.paused .scan, body.paused .run, body.paused .pause::after { animation-play-state: paused; }
 }
 @media (max-width: 860px) {
   .wrap { width: min(100% - 2.5rem, 76rem); }

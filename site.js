@@ -65,5 +65,7 @@ pause.addEventListener("click", () => {
   paused = !paused;
   body.classList.toggle("paused", paused);
   pause.setAttribute("aria-pressed", String(paused));
-  pause.textContent = paused ? "Play motion" : "Pause motion";
+  const label = paused ? "Play motion" : "Pause motion";
+  pause.setAttribute("aria-label", label);
+  pause.title = label;
 });
