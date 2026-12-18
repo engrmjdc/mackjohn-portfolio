@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="styles.css?v=fab">
-  <script src="site.js?v=fab" defer></script>
+  <link rel="stylesheet" href="styles.css?v=reel">
+  <script src="site.js?v=reel" defer></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
@@ -27,14 +27,14 @@
     <header class="top">
       <strong>Engr. Mack John Dela Cruz, ECE</strong>
       <nav aria-label="Main">
-        <a href="#work">Work</a><a href="#ai">AI</a><a href="#about">About</a><a href="#contact">Contact</a>
+        <a href="#work">Work</a><a href="#video">Video</a><a href="#ai">AI</a><a href="#about">About</a><a href="#contact">Contact</a>
       </nav>
     </header>
     <div class="hero-grid">
       <div class="hero-copy">
         <h1 aria-label="I test AI. I build apps."><span id="l1" aria-hidden="true">I test AI.</span><span id="l2" aria-hidden="true">I build apps.</span></h1>
         <p>AI Test Engineer based in Cebu, Philippines. I find where chat and voice agents fail before your customers do, automate workflows so work gets done faster with fewer mistakes, and build my own apps with Claude and ChatGPT.</p>
-        <div class="actions"><a class="btn solid" href="#work">See my projects</a><a class="btn" href="mailto:mjdelacruz.work@gmail.com">Email me</a></div>
+        <div class="actions"><a class="btn solid" href="#work">See my projects</a><a class="btn" href="#video">Watch the 1-minute video</a></div>
       </div>
       <div class="frame" id="frame">
         <div class="photo">
@@ -55,6 +55,21 @@
 
 <main>
   <div class="wrap">
+    <section id="video" class="reel" aria-labelledby="video-h">
+      <div class="reel-head">
+        <h2 id="video-h">One minute on what I do.</h2>
+        <p>Manual QA, test automation with Playwright and Selenium, AI testing, and the apps I build. Sound on.</p>
+      </div>
+      <div class="reel-frame">
+        <video id="reel" controls playsinline preload="metadata" width="1920" height="1080" poster="assets/media/mack-john-portfolio-poster.jpg">
+          <source src="assets/media/mack-john-portfolio.mp4" type="video/mp4">
+          <track kind="captions" src="assets/media/mack-john-portfolio.en.vtt" srclang="en" label="English">
+          <a href="assets/media/mack-john-portfolio.mp4">Watch the video (MP4, 6 MB)</a>
+        </video>
+        <button class="reel-play" type="button" aria-label="Play the video"><span aria-hidden="true"></span>Play &middot; 63 s</button>
+      </div>
+    </section>
+
     <section id="work" class="grid" aria-labelledby="work-h">
       <h2 id="work-h" class="sr">Selected work</h2>
 

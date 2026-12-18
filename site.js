@@ -69,3 +69,15 @@ pause.addEventListener("click", () => {
   pause.setAttribute("aria-label", label);
   pause.title = label;
 });
+
+// Portfolio video: one big play button, then the native controls take over.
+const reel = $("#reel");
+if (reel) {
+  const frame = reel.closest(".reel-frame");
+  const playBtn = frame.querySelector(".reel-play");
+  reel.controls = false; // the big button first; native controls once it plays
+  playBtn.addEventListener("click", () => { reel.play(); reel.focus(); });
+  reel.addEventListener("play", () => { frame.classList.add("playing"); reel.controls = true; });
+  reel.addEventListener("ended", () => frame.classList.remove("playing"));
+}
+

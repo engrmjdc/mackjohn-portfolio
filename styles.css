@@ -183,3 +183,22 @@ footer { padding-block: 1.5rem 2rem; color: var(--muted); font-size: .875rem; bo
   .hero-grid { padding-bottom: 4rem; }
   .c1 { left: -.5rem; } .c2 { right: -.5rem; }
 }
+
+/* Video */
+.reel { padding-block: 1rem 3.5rem; scroll-margin-top: 1.5rem; }
+.reel-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 3rem; margin-bottom: 1.75rem; }
+.reel h2 { font-size: clamp(2rem, 4vw, 3.25rem); letter-spacing: -.03em; line-height: 1.08; }
+.reel-head p { max-width: 40ch; color: var(--soft); font-size: 1.125rem; }
+.reel-frame { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: var(--deep); box-shadow: 0 40px 80px -40px rgba(0,0,0,.8); }
+.reel-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--deep); }
+.reel-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: .75rem; min-height: 3.5rem; padding: 0 1.5rem 0 .5rem; border: 0; border-radius: 99px; background: var(--ink); color: var(--ground); font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 20px 50px -15px rgba(0,0,0,.7); transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+.reel-play span { width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--ok); position: relative; }
+.reel-play span::after { content: ""; position: absolute; left: 54%; top: 50%; transform: translate(-50%, -50%); border-style: solid; border-width: .45rem 0 .45rem .75rem; border-color: transparent transparent transparent var(--ground); }
+.reel-play:hover, .reel-play:focus-visible { transform: translate(-50%, -50%) scale(1.05); box-shadow: 0 24px 60px -15px rgba(0,0,0,.8); }
+.reel-play:active { transform: translate(-50%, -50%) scale(.97); }
+.reel-frame.playing .reel-play { opacity: 0; pointer-events: none; transition: opacity .3s; }
+
+@media (max-width: 600px) {
+  .reel-play { padding: .5rem; min-height: 0; font-size: 0; gap: 0; }
+  .reel-play span { width: 3.5rem; height: 3.5rem; }
+}
