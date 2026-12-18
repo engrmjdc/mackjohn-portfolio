@@ -3,8 +3,23 @@
 html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.55 Onest, system-ui, sans-serif; }
 h1, h2, h3, p, dl, dd, ol { margin: 0; padding: 0; }
-a { color: inherit; text-underline-offset: .22em; }
-a:hover { color: #bdbdc4; }
+a { color: inherit; }
+/* Text links: a faint resting line that fills from the left on hover. */
+a:not(.btn):not(.skip) {
+  text-decoration: none;
+  width: fit-content;
+  padding-bottom: .14em;
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(color-mix(in srgb, currentColor 28%, transparent), color-mix(in srgb, currentColor 28%, transparent));
+  background-size: 0% 1.5px, 100% 1.5px;
+  background-position: 0 100%, 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size .5s var(--ease), color .3s var(--ease), opacity .3s var(--ease);
+}
+a:not(.btn):not(.skip):hover, a:not(.btn):not(.skip):focus-visible { background-size: 100% 1.5px, 100% 1.5px; color: #fff; }
+.planner a:not(.btn):hover { color: var(--ground); }
+/* Outside links get a small arrow that lifts on hover. */
+a[href^="http"]:not(.btn)::after { content: "\2197"; display: inline-block; margin-left: .3em; font-size: .85em; transition: transform .4s var(--ease); }
+a[href^="http"]:not(.btn):hover::after, a[href^="http"]:not(.btn):focus-visible::after { transform: translate(2px, -2px); }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .skip { position: fixed; z-index: 5; top: .75rem; left: .75rem; padding: .6rem .9rem; border-radius: 8px; background: var(--ink); color: var(--ground); transform: translateY(-220%); }
 .skip:focus { transform: none; }
@@ -23,7 +38,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; padding-block: 1.5rem; }
 .top strong { font-size: 1.125rem; }
 .top nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.75rem; }
-.top nav a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+.top nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-bottom: 0; background-size: 0% 1.5px, 0% 1.5px; background-position: 0 75%, 0 75%; }
+.top nav a:hover, .top nav a:focus-visible { background-size: 100% 1.5px, 0% 1.5px; }
+.top nav:has(a:hover) a:not(:hover) { opacity: .55; }
 .hero-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 2.5rem 3.5rem; padding: 2.5rem 0 5.5rem; }
 .hero-copy { flex: 1 1 32rem; }
 h1 { margin-bottom: 1.625rem; font-size: clamp(2.75rem, 7.2vw, 6.5rem); line-height: .98; letter-spacing: -.045em; font-weight: 800; }
@@ -119,6 +136,8 @@ dt { font-weight: 700; } dd { color: var(--muted); }
 .timeline span { color: var(--muted); }
 .contact { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; padding-block: 3.5rem 4.5rem; border-top: 1px solid var(--line); }
 .mail { font-size: clamp(1.375rem, 3.2vw, 2.5rem); font-weight: 700; overflow-wrap: anywhere; }
+a.mail:not(.btn):not(.skip) { background-size: 0% 3px, 100% 3px; }
+a.mail:not(.btn):not(.skip):hover, a.mail:not(.btn):not(.skip):focus-visible { background-size: 100% 3px, 100% 3px; }
 footer { padding-block: 1.5rem 2rem; color: var(--muted); font-size: .875rem; border-top: 1px solid var(--line); }
 
 @keyframes grow { from { transform: scaleY(0); } }
