@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mack John Dela Cruz | AI Test Engineer</title>
-  <meta name="description" content="Engr. Mack John Dela Cruz, ECE. AI Test Engineer based in Cebu, Philippines. I find where chat and voice agents fail before your customers do, automate workflows, and build my own apps with Claude and ChatGPT.">
+  <title>Mack John Dela Cruz | QA and AI Test Engineer</title>
+  <meta name="description" content="Engr. Mack John Dela Cruz, ECE. QA and AI Test Engineer in Cebu, Philippines: manual QA, test automation with Playwright and Selenium, and AI testing for chat and voice agents. I also build my own apps with Claude and ChatGPT.">
   <meta name="theme-color" content="#0b0b0d">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Mack John Dela Cruz | AI Test Engineer">
-  <meta property="og:description" content="I test AI. I build apps.">
+  <meta property="og:title" content="Mack John Dela Cruz | QA and AI Test Engineer">
+  <meta property="og:description" content="I test software. I test AI. I build apps.">
   <meta property="og:url" content="https://engrmjdc.github.io/mackjohn-portfolio/">
-  <meta property="og:image" content="https://engrmjdc.github.io/mackjohn-portfolio/assets/mack-john-portrait.jpg">
+  <meta property="og:image" content="https://engrmjdc.github.io/mackjohn-portfolio/assets/media/mack-john-portfolio-poster.jpg?v=hook">
   <link rel="canonical" href="https://engrmjdc.github.io/mackjohn-portfolio/">
   <link rel="icon" href="assets/test-path.svg?v=mono" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="styles.css?v=reel">
-  <script src="site.js?v=reel" defer></script>
+  <link rel="stylesheet" href="styles.css?v=hero4">
+  <script src="site.js?v=hero4" defer></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
@@ -27,27 +27,28 @@
     <header class="top">
       <strong>Engr. Mack John Dela Cruz, ECE</strong>
       <nav aria-label="Main">
-        <a href="#work">Work</a><a href="#video">Video</a><a href="#ai">AI</a><a href="#about">About</a><a href="#contact">Contact</a>
+        <a href="#work">Work</a><a href="#ai">AI</a><a href="#about">About</a><a href="#contact">Contact</a>
       </nav>
     </header>
     <div class="hero-grid">
       <div class="hero-copy">
-        <h1 aria-label="I test AI. I build apps."><span id="l1" aria-hidden="true">I test AI.</span><span id="l2" aria-hidden="true">I build apps.</span></h1>
-        <p>AI Test Engineer based in Cebu, Philippines. I find where chat and voice agents fail before your customers do, automate workflows so work gets done faster with fewer mistakes, and build my own apps with Claude and ChatGPT.</p>
-        <div class="actions"><a class="btn solid" href="#work">See my projects</a><a class="btn" href="#video">Watch the 1-minute video</a></div>
+        <h1 aria-label="I test software. I test AI. I build apps."><span id="l1" aria-hidden="true">I test software.</span><span id="l2" aria-hidden="true">I test AI.</span><span id="l3" aria-hidden="true">I build apps.</span></h1>
+        <p>QA and AI Test Engineer in Cebu, Philippines. I test apps the way a real user would, automate the checks with Playwright and Selenium, and find where chat and voice agents fail before your customers do. I also automate workflows and build my own apps with Claude and ChatGPT.</p>
+        <div class="actions"><a class="btn solid" href="#work">See my projects</a><a class="btn" href="mailto:mjdelacruz.work@gmail.com">Email me</a></div>
       </div>
-      <div class="frame" id="frame">
-        <div class="photo">
-          <img src="assets/mack-john-portrait.jpg" width="1000" height="1000" alt="Mack John Dela Cruz" fetchpriority="high">
-          <img class="color" src="assets/mack-john-portrait.jpg" width="1000" height="1000" alt="" aria-hidden="true">
-          <i class="scan" aria-hidden="true"></i>
+      <div class="hero-reel" id="video">
+        <div class="reel-box">
+        <div class="reel-frame">
+          <video id="reel" controls playsinline preload="metadata" width="1920" height="1080" poster="assets/media/mack-john-portfolio-poster.jpg?v=hook">
+            <source src="assets/media/mack-john-portfolio.mp4" type="video/mp4">
+            <track kind="captions" src="assets/media/mack-john-portfolio.en.vtt" srclang="en" label="English">
+            <a href="assets/media/mack-john-portfolio.mp4">Watch the video (MP4, 6 MB)</a>
+          </video>
+          <button class="reel-play" type="button" aria-label="Play the video"><span aria-hidden="true"></span>Play &middot; 63 s</button>
         </div>
         <i class="corner tl" aria-hidden="true"></i><i class="corner tr" aria-hidden="true"></i><i class="corner bl" aria-hidden="true"></i><i class="corner br" aria-hidden="true"></i>
-        <div class="chips" aria-hidden="true">
-          <span class="chip c1" hidden><b>&#10003;</b> Hallucination check</span>
-          <span class="chip c2" hidden><b>&#10003;</b> Guardrails held</span>
-          <span class="chip c3" hidden><b>&#10003;</b> 11 / 11 tests passed</span>
         </div>
+        <p class="reel-note">One minute on what I do. Sound on.</p>
       </div>
     </div>
   </div>
@@ -55,21 +56,6 @@
 
 <main>
   <div class="wrap">
-    <section id="video" class="reel" aria-labelledby="video-h">
-      <div class="reel-head">
-        <h2 id="video-h">One minute on what I do.</h2>
-        <p>Manual QA, test automation with Playwright and Selenium, AI testing, and the apps I build. Sound on.</p>
-      </div>
-      <div class="reel-frame">
-        <video id="reel" controls playsinline preload="metadata" width="1920" height="1080" poster="assets/media/mack-john-portfolio-poster.jpg">
-          <source src="assets/media/mack-john-portfolio.mp4" type="video/mp4">
-          <track kind="captions" src="assets/media/mack-john-portfolio.en.vtt" srclang="en" label="English">
-          <a href="assets/media/mack-john-portfolio.mp4">Watch the video (MP4, 6 MB)</a>
-        </video>
-        <button class="reel-play" type="button" aria-label="Play the video"><span aria-hidden="true"></span>Play &middot; 63 s</button>
-      </div>
-    </section>
-
     <section id="work" class="grid" aria-labelledby="work-h">
       <h2 id="work-h" class="sr">Selected work</h2>
 

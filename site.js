@@ -4,7 +4,7 @@ const body = document.body;
 let paused = false;
 
 // Headline settles from scrambled letters.
-const lines = [[$("#l1"), "I test AI.", 0], [$("#l2"), "I build apps.", 4]];
+const lines = [[$("#l1"), "I test software.", 0], [$("#l2"), "I test AI.", 3], [$("#l3"), "I build apps.", 6]];
 const pool = "abcdefghkmnopqrstuvwxyz#%&*+=";
 if (!reduce) {
   let f = 0;
@@ -18,14 +18,12 @@ if (!reduce) {
   lines.forEach(([el, text]) => { el.textContent = [...text].map(ch => (ch === " " || ch === "." ? ch : "·")).join(""); });
 }
 
-// Pointer effects on the portrait and the hero glow.
-const hero = $(".hero"), frame = $("#frame");
+// Pointer glow in the hero.
+const hero = $(".hero");
 const pct = (e, el) => { const r = el.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * 100), Math.round((e.clientY - r.top) / r.height * 100)]; };
 if (matchMedia("(hover: hover) and (pointer: fine)").matches && !reduce) {
   hero.addEventListener("pointermove", e => { const [x, y] = pct(e, hero); hero.style.setProperty("--hx", x + "%"); hero.style.setProperty("--hy", y + "%"); });
   hero.addEventListener("pointerleave", () => { hero.style.removeProperty("--hx"); hero.style.removeProperty("--hy"); });
-  frame.addEventListener("pointermove", e => { const [x, y] = pct(e, frame); frame.style.setProperty("--mx", x + "%"); frame.style.setProperty("--my", y + "%"); frame.classList.add("hover"); });
-  frame.addEventListener("pointerleave", () => frame.classList.remove("hover"));
 }
 
 // Illustrations driven by one clock.
@@ -33,7 +31,6 @@ const names = ["login with valid user", "login with locked user", "add item to c
 const times = ["0.9s", "0.7s", "1.1s", "0.8s", "1.0s", "1.6s", "0.9s", "0.8s", "1.2s", "1.3s", "0.6s"];
 const labels = ["Checking fields", "Drafting with Gemini", "Ready for review"];
 const log = $("#log"), count = $("#count"), bar = $("#bar"), sheet = $("#sheet"), stages = [...document.querySelectorAll("#stages li")];
-const chips = [$(".c1"), $(".c2"), $(".c3")];
 sheet.replaceChildren(...[0, 1, 2].map(i => { const d = document.createElement("div"); d.append(document.createTextNode("Product row " + (i + 1)), document.createElement("span")); return d; }));
 
 function show(n) {
@@ -46,14 +43,11 @@ function show(n) {
   }));
   [...sheet.children].forEach((row, i) => { const k = (Math.floor(n / 2) + i) % 3, s = row.lastChild; s.textContent = labels[k]; s.className = "s" + k; });
   stages.forEach((li, i) => li.classList.toggle("on", i === n % 4));
-  const c = n % 12;
-  chips[0].hidden = !(c >= 2 && c < 11); chips[1].hidden = !(c >= 4 && c < 11); chips[2].hidden = !(c >= 6 && c < 11);
 }
 if (reduce) {
   count.textContent = 11; bar.style.width = "100%";
   log.replaceChildren(...names.slice(-5).map((t, i) => { const d = document.createElement("div"); d.textContent = "\u2713 " + t; return d; }));
   [...sheet.children].forEach((row, i) => { row.lastChild.textContent = labels[i]; row.lastChild.className = "s" + i; });
-  chips.forEach(c => { c.hidden = false; });
 } else {
   let n = 0; show(0);
   setInterval(() => { if (!paused) show(++n); }, 1100);
