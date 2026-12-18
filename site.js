@@ -27,8 +27,9 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches && !reduce) {
 }
 
 // Illustrations driven by one clock.
-const names = ["login with valid user", "login with locked user", "add item to cart", "remove item from cart", "cart keeps its items", "checkout with details", "checkout without details", "checkout rejects empty zip", "order summary total", "order confirmation page", "logout returns to login"];
-const times = ["0.9s", "0.7s", "1.1s", "0.8s", "1.0s", "1.6s", "0.9s", "0.8s", "1.2s", "1.3s", "0.6s"];
+// The 11 test cases in github.com/engrmjdc/playwright-ecommerce-testing, in file order.
+const names = ["log in with valid credentials", "reject wrong username and password", "reject missing username", "reject missing password", "sort products by price, low to high", "add several products to the cart", "remove a product from the cart", "complete checkout", "reject missing first name", "reject missing last name", "reject missing postal code"];
+const areas = ["login", "login", "login", "login", "products", "cart", "cart", "checkout", "checkout", "checkout", "checkout"];
 const labels = ["Checking fields", "Drafting with Gemini", "Ready for review"];
 const log = $("#log"), count = $("#count"), bar = $("#bar"), sheet = $("#sheet"), stages = [...document.querySelectorAll("#stages li")];
 sheet.replaceChildren(...[0, 1, 2].map(i => { const d = document.createElement("div"); d.append(document.createTextNode("Product row " + (i + 1)), document.createElement("span")); return d; }));
@@ -37,7 +38,7 @@ function show(n) {
   const done = Math.min(n % 15, 11);
   count.textContent = done;
   bar.style.width = Math.round(done / 11 * 100) + "%";
-  log.replaceChildren(...names.slice(0, done).map((t, i) => [t, times[i]]).slice(-5).map(([t, s]) => {
+  log.replaceChildren(...names.slice(0, done).map((t, i) => [t, areas[i]]).slice(-5).map(([t, s]) => {
     const d = document.createElement("div"), a = document.createElement("span"), b = document.createElement("b"), e = document.createElement("em");
     b.textContent = "\u2713"; a.append(b, " " + t); e.textContent = s; d.append(a, e); return d;
   }));
