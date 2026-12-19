@@ -119,8 +119,8 @@ h1 span { display: block; white-space: nowrap; }
 .run { display: inline-block; font-size: 1.75rem; font-weight: 700; }
 .run span { display: inline-flex; align-items: center; gap: .75rem; margin-right: 3rem; color: #7c7c85; vertical-align: middle; }
 .run svg { width: 1.75rem; height: 1.75rem; flex: none; fill: currentColor; }
-.run span:nth-child(8n+3) svg { width: 2.25rem; height: 2.25rem; }
-.run span:nth-child(-n+2), .run span:nth-child(9), .run span:nth-child(10) { color: #fff; }
+.run span:nth-child(9n+3) svg { width: 2.25rem; height: 2.25rem; }
+.run span:nth-child(9n+1), .run span:nth-child(9n+2) { color: #fff; }
 
 .ai { padding: clamp(1.75rem, 4vw, 3.5rem); border-radius: 22px; border: 1px solid var(--line); background: radial-gradient(120% 140% at 100% 0%, #2d2d34, #131316 62%); }
 .ai h2 { max-width: 18ch; margin-bottom: 2rem; font-size: clamp(2.125rem, 4.4vw, 3.75rem); line-height: 1.05; letter-spacing: -.03em; }
