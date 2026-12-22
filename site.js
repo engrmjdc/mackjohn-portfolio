@@ -62,3 +62,39 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 // Pause motion
 const pb = $('.pause');
 pb.addEventListener('click', () => { paused = !paused; document.body.classList.toggle('paused', paused); pb.setAttribute('aria-pressed', paused); pb.setAttribute('aria-label', paused ? 'Play motion' : 'Pause motion'); pb.innerHTML = paused ? '<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>'; });
+
+// Cutlab: a looping edit (illustration)
+(() => {
+  const root = $('#cut'); if (!root) return;
+  const track = root.querySelector('.track-cut'), head = root.querySelector('.head');
+  const segs = [...track.querySelectorAll('.seg')], steps = [...root.querySelectorAll('.cut-steps span')];
+  const status = root.querySelector('.cut-status'), cap = root.querySelector('.cut-cap');
+  const WORDS = ['so the build passed', 'but the agent', 'promised a refund', 'that policy', "doesn't exist"];
+  const setStep = (k, done) => steps.forEach((s, i) => { s.classList.toggle('on', i === k && !done); s.classList.toggle('ok', i < k || (!!done && i <= k)); });
+  const finalState = () => { segs.forEach(s => { if (!s.classList.contains('talk')) s.classList.add('gone'); }); track.classList.add('tight'); setStep(3, true); status.textContent = 'Exported · 9:16 · 0:31'; status.classList.add('done'); cap.textContent = WORDS[4]; cap.classList.add('on'); };
+  if (reduce) { finalState(); return; }
+  const wait = ms => new Promise(r => { const t0 = performance.now(); const tick = () => { if (paused) { requestAnimationFrame(tick); return; } performance.now() - t0 >= ms ? r() : requestAnimationFrame(tick); }; tick(); });
+  const sweep = async (kind, k, label) => {
+    setStep(k); status.textContent = label; head.classList.add('on');
+    for (const s of segs) {
+      if (s.classList.contains('gone')) continue;
+      head.style.setProperty('--x', (s.offsetLeft + s.offsetWidth / 2) + 'px');
+      await wait(kind && s.classList.contains(kind) ? 380 : 170);
+      if (kind && s.classList.contains(kind)) { s.classList.add('hit'); await wait(260); s.classList.remove('hit'); s.classList.add('gone'); await wait(380); }
+    }
+    head.classList.remove('on'); head.style.setProperty('--x', '0px'); await wait(350);
+  };
+  const run = async () => {
+    for (;;) {
+      segs.forEach(s => s.classList.remove('gone', 'hit')); track.classList.remove('tight'); status.classList.remove('done'); cap.classList.remove('on'); setStep(-1);
+      status.textContent = 'Raw take · 0:42'; await wait(900);
+      await sweep('gap', 0, 'Cutting silences');
+      await sweep('filler', 1, 'Cutting filler words');
+      setStep(2); status.textContent = 'Adding captions'; track.classList.add('tight');
+      for (const w of WORDS) { cap.classList.remove('on'); await wait(140); cap.textContent = w; cap.classList.add('on'); await wait(620); }
+      setStep(3); status.textContent = 'Exporting 9:16'; await wait(900);
+      setStep(3, true); status.textContent = 'Exported · 9:16 · 0:31'; status.classList.add('done'); await wait(2600);
+    }
+  };
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { run(); o.disconnect(); } })).observe(root);
+})();
