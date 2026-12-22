@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=gate2">
-  <script src="site.js?v=gate2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=gate4">
+  <script src="site.js?v=gate4" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -122,20 +122,30 @@
   <div class="subhead reveal"><h3>Apps I build</h3><span class="tag">Built with Claude and ChatGPT</span></div>
   <div class="apps">
     <article class="app reveal">
-      <div class="app-head"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7v18M24 7v18" stroke="currentColor" stroke-width="2"/><path d="M14 12.5v7l5.5-3.5z" fill="#8fd3a8"/></svg></span><h4>MacCreatives</h4></div>
+      <div class="app-head"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7v18M24 7v18" stroke="currentColor" stroke-width="2"/><path d="M14 12.5v7l5.5-3.5z" fill="#8fd3a8"/></svg></span><h4>CRTVS</h4></div>
       <p>A studio I run with AI. It turns a script into a finished short documentary on my own computer. Claude leads the engineering, and ChatGPT sets strategy and creative direction.</p>
       <span class="tag">Python · Whisper · Remotion · TypeScript</span>
-      <div class="viz stages" id="stages"><div class="on"><b>Script</b><span>The written story</span></div><div><b>Voice</b><span>Local text to speech</span></div><div><b>Captions</b><span>Whisper timing</span></div><div><b>Video</b><span>Remotion render</span></div></div>
+      <div class="viz rn" id="rn" aria-hidden="true">
+        <div class="rn-screen">
+          <div class="rn-pane rn-script on"><p class="rn-h">Scene 1 · Cold open</p><i style="--w:92%"></i><i style="--w:78%"></i><i style="--w:86%"></i><i style="--w:58%"></i><i style="--w:82%"></i></div>
+          <div class="rn-pane rn-voice"><div class="wave"><i style="--h:30"></i><i style="--h:55"></i><i style="--h:80"></i><i style="--h:45"></i><i style="--h:95"></i><i style="--h:60"></i><i style="--h:35"></i><i style="--h:70"></i><i style="--h:90"></i><i style="--h:50"></i><i style="--h:25"></i><i style="--h:65"></i><i style="--h:85"></i><i style="--h:40"></i><i style="--h:75"></i><i style="--h:55"></i><i style="--h:30"></i><i style="--h:60"></i><i style="--h:95"></i><i style="--h:45"></i><i style="--h:70"></i><i style="--h:35"></i><i style="--h:80"></i><i style="--h:50"></i><i style="--h:65"></i><i style="--h:90"></i><i style="--h:40"></i><i style="--h:55"></i><i style="--h:75"></i><i style="--h:30"></i><i style="--h:60"></i><i style="--h:45"></i></div><p class="rn-h">Local voice · reading scene 1</p></div>
+          <div class="rn-pane rn-caps"><div class="frame"><b class="word"></b></div><p class="rn-h">Whisper word timing</p></div>
+          <div class="rn-pane rn-video"><div class="frame film"><span class="sun"></span><span class="land"></span><b>Documentary out.</b></div><div class="bar"><i></i></div><p class="rn-h pct">Rendering 1080p · 0%</p></div>
+        </div>
+        <div class="stages" id="stages"><div class="on"><b>Script</b><span>The written story</span></div><div><b>Voice</b><span>Local text to speech</span></div><div><b>Captions</b><span>Whisper timing</span></div><div><b>Video</b><span>Remotion render</span></div></div>
+        <p class="note">Pipeline is an illustration.</p>
+      </div>
     </article>
     <article class="app reveal">
-      <div class="app-head"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="3" y="12" width="10" height="8" rx="2" fill="currentColor"/><rect x="19" y="12" width="10" height="8" rx="2" fill="currentColor"/><path d="M14.5 25 17.5 7" stroke="#8fd3a8" stroke-width="2.4" stroke-linecap="round"/></svg></span><h4>Cutlab</h4></div>
-      <p>A desktop video editor I'm building. Drop in a raw talking-head video and it cuts the silences and filler words, adds captions, and exports a 9:16 edit. Phase 1 works from import to export on real footage.</p>
-      <span class="tag">Electron · React · TypeScript · Remotion · faster-whisper · private</span>
+      <div class="app-head"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="3" y="12" width="10" height="8" rx="2" fill="currentColor"/><rect x="19" y="12" width="10" height="8" rx="2" fill="currentColor"/><path d="M14.5 25 17.5 7" stroke="#8fd3a8" stroke-width="2.4" stroke-linecap="round"/></svg></span><h4>SLCE</h4></div>
+      <p>A desktop video editor I'm building. Drop in a raw talking-head video and it cuts the silences and filler words, adds captions, and exports a 9:16 edit. Phase 1 works from import to export on real footage. Next is a Claude chat inside the editor: I ask for a change in plain English or Taglish, and Claude replies with edits that wait for my Apply.</p>
+      <span class="tag">Electron · React · TypeScript · Remotion · faster-whisper · Claude API · private</span>
       <div class="viz cut" id="cut" aria-hidden="true">
         <div class="cut-top"><span class="cut-status">Raw take · 0:42</span><span class="cut-cap">so the build passed</span></div>
-        <div class="track-cut"><i class="seg talk" style="--w:16"></i><i class="seg gap" style="--w:5"></i><i class="seg talk" style="--w:12"></i><i class="seg filler" style="--w:4"><b>um</b></i><i class="seg talk" style="--w:18"></i><i class="seg gap" style="--w:6"></i><i class="seg talk" style="--w:10"></i><i class="seg filler" style="--w:4"><b>uh</b></i><i class="seg talk" style="--w:14"></i><span class="head"></span></div>
+        <div class="track-cut"><i class="seg talk" style="--w:16"></i><i class="seg gap" style="--w:5"></i><i class="seg talk" style="--w:12"></i><i class="seg filler" style="--w:4"><b>um</b></i><i class="seg talk" style="--w:18"></i><i class="seg gap" style="--w:6"></i><i class="seg talk" style="--w:10"></i><i class="seg filler" style="--w:4"><b>uh</b></i><i class="seg talk" style="--w:14"></i></div>
         <div class="cut-steps"><span>Silences</span><span>Fillers</span><span>Captions</span><span>Export</span></div>
-        <p class="note">Tested with Vitest, Pytest and Playwright. Edit is an illustration.</p>
+        <div class="cut-chat"><div class="msg me">Tighten the pauses and make the captions bigger</div><div class="msg bot"><b>Claude</b> 2 changes ready <span class="apply">Apply</span></div><span class="soon">Planned</span><div class="ask">Ask Claude for a change…</div></div>
+        <p class="note">Tested with Vitest, Pytest and Playwright. Edit and chat are illustrations; the chat is planned.</p>
       </div>
     </article>
     <article class="app reveal">
