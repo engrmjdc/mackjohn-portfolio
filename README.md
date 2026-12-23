@@ -6,12 +6,13 @@ Static portfolio for https://engrmjdc.github.io/mackjohn-portfolio/. No build st
 - `playwright.html`: the Playwright case study
 - `404.html`: shown by GitHub Pages for any missing address
 - `styles.css`, `site.js`: shared styles and the small script
-- `assets/`: portrait, résumé PDF, film, screenshot and favicon
+- `scenes.css`, `scenes.js`: the animated scenes, used only by the main page
+- `assets/`: portrait, résumé PDF, film, shop screenshots and favicon
 - `mockups/`: the approved designs behind the pages (see `DECISIONS.md`)
 
 "Build 2.4" is an example. The 45 of 47 result comes from the saved Playwright report of December 21, 2026. When a new run is saved, update the numbers in `index.html`, `playwright.html` and `AREAS` in `site.js`. The apps marked private have no public links.
 
-After changing `styles.css`, `site.js` or the résumé, change `?v=` in the HTML files so browsers fetch the new copy.
+After changing a style, script or the résumé, change `?v=` in the HTML files so browsers fetch the new copy.
 
 ## Preview locally
 

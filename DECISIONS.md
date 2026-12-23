@@ -31,7 +31,7 @@ Mock-ups for reference: `mockups/hero/` and `mockups/site/`.
 Must happen before it ships:
 
 - [x] The résumé PDF in `assets/` is replaced. It is the new résumé without the phone number and the claim awaiting approval.
-- [ ] Test the 47-test Playwright branch, open a pull request, and merge it after approval. `main` shows 11 tests today.
+- [x] The 47-test Playwright branch is tested and merged to `main` (pull request 1, December 23, 2026).
 - [x] The numbers the site uses match the new résumé.
 - [x] The "47 / 47 passed" animation is gone. The saved report from December 21, 2026 shows 45 passed and 2 skipped (the live Claude checks), on Chromium only.
 - [x] The case study describes the rules Claude follows, taken from the code. It shows no Claude results until a real run is recorded, and never sample results without a label.
@@ -39,3 +39,11 @@ Must happen before it ships:
 - **Direction chosen: "The Release Gate"** (`mockups/main/gate.html`), with the photo in full colour. The Test Report and The Case File were not chosen.
 - **Key screens approved:** main page, Playwright case study, page not found, and film error (`mockups/key/`). Onboarding, settings and account deletion do not apply, because the site has no accounts or saved data.
 - **Built on `redesign/release-gate`:** the app animations, longer job bullets, "From circuits to AI" story and section menu are not in the approved design, so they are off the page. The app logos were kept.
+
+## 2026-12-23: Animated scenes (approved December 23, 2026)
+
+- **Why:** the first release-gate build felt too basic, with one moving part and one work picture. The wording, colors, photo and page order stay the same.
+- **Approved mock-up:** `mockups/alive/`. Each step is now a scene: a build moving through 3D gates, a bug to find, API tests to send, a replay of a real checkout test bug, a sample AI call to check, and a large preview for each app.
+- **Samples:** the order, API, call and app previews are labeled as samples or illustrations. The checkout replay uses real screenshots of the public demo shop, slowed down.
+- **Length:** about 10 phone screens, up from 7.4, because the scenes need room.
+- **Still to check:** the 3D gates on a real iPhone. The WebKit test browser on Windows cannot show 3D.

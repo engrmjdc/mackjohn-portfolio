@@ -48,11 +48,6 @@ summary::-webkit-details-marker { display: none; }
 .proof { margin-top: 1.5rem; display: grid; gap: .375rem; font-size: .9375rem; }
 .proof li { display: flex; gap: .625rem; align-items: center; }
 .proof li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
-.stage { position: relative; }
-.stage a { display: block; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); position: relative; transition: border-color .2s; }
-.stage a img { width: 100%; height: auto; }
-.stage a span { position: absolute; left: 1rem; bottom: 1rem; background: var(--ink); color: var(--bg); font-weight: 600; border-radius: 99px; padding: .625rem 1.125rem; }
-.stage > img { position: absolute; right: 1.25rem; top: -1.5rem; width: 27%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 10%; border-radius: 16px; border: 4px solid var(--bg); pointer-events: none; }
 
 /* Gate rail: --p runs from 0 to 1 */
 .rail { position: sticky; top: var(--bar); z-index: 15; background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -73,18 +68,11 @@ summary::-webkit-details-marker { display: none; }
 .gate .where { color: var(--ok); font-weight: 600; margin-top: 1.25rem; }
 .built { margin-top: 1.25rem; color: var(--soft); max-width: 48ch; }
 .built b { color: var(--ink); }
-.shot { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
-.shot img { width: 100%; height: auto; }
 .ticks li { display: flex; gap: 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--line); font-size: 1.1875rem; }
 .ticks li::before { content: ""; width: 1.375rem; height: 1.375rem; border-radius: 50%; flex: none; background: var(--ok); border: 2px solid var(--ok); transition: background-color .25s, border-color .25s; }
 .js .gate:not(.seen) .ticks li::before { background: transparent; border-color: var(--ring); }
 .ticks li:nth-child(2)::before { transition-delay: .09s; } .ticks li:nth-child(3)::before { transition-delay: .18s; }
 .ticks li:nth-child(4)::before { transition-delay: .27s; } .ticks li:nth-child(5)::before { transition-delay: .36s; }
-.big { font: 800 clamp(6rem, 15vw, 12rem)/.8 var(--head); letter-spacing: -.06em; }
-.big + p { color: var(--soft); font-size: 1.125rem; margin-top: 1.25rem; max-width: 34ch; }
-.ask { display: grid; gap: .75rem; }
-.ask li { background: var(--raise); border-radius: 18px; padding: 1.125rem 1.25rem; font-size: 1.1875rem; }
-.ask li:nth-child(even) { margin-left: 2.5rem; }
 
 /* Apps, skills, experience */
 .rest { padding-top: 3rem; }
@@ -99,8 +87,6 @@ summary::-webkit-details-marker { display: none; }
 .app h3 { font-size: 1.25rem; line-height: 1.3; }
 .js .app-name { display: none; }
 .app p { color: var(--soft); margin-top: .25rem; }
-.mark { width: 3.5rem; height: 3.5rem; display: grid; place-items: center; border-radius: 14px; border: 1px solid var(--line); background: var(--raise); }
-.mark svg { width: 2.25rem; height: 2.25rem; }
 .skills { margin-top: 3rem; }
 .skills summary { display: flex; align-items: center; justify-content: space-between; min-height: 3.5rem; border-block: 1px solid var(--line); font-weight: 600; font-size: 1.125rem; }
 .skills summary::after { content: "+"; font-size: 1.5rem; font-weight: 400; transition: transform .2s var(--out); }
@@ -177,7 +163,6 @@ figcaption { font-size: .9375rem; color: var(--dim); margin-top: .75rem; }
   .btn:hover { background: var(--ink); color: var(--bg); }
   .btn.solid:hover { background: #d9d9dd; }
   .link:hover { text-decoration-color: currentColor; }
-  .stage a:hover { border-color: var(--ring); }
   .rail a:hover, .areas button:hover { color: var(--ink); }
   .apps [aria-pressed="false"]:hover { background: #1f1f24; }
 }
@@ -191,8 +176,7 @@ figcaption { font-size: .9375rem; color: var(--dim); margin-top: .75rem; }
   .gate { min-height: 0; padding-block: 2.5rem; border-bottom: 1px solid var(--line); }
   .gate h2 { font-size: 2.375rem; }
   .gate .acts { margin-top: 1rem; }
-  .ticks li, .ask li { font-size: 1.0625rem; padding-block: .75rem; }
-  .big { font-size: 6.5rem; }
+  .ticks li { font-size: 1.0625rem; padding-block: .75rem; }
   .apps { grid-template-columns: repeat(3, 1fr); }
   .apps button { min-height: 3.5rem; font-size: 1.0625rem; }
   .app { gap: 1rem; min-height: 11rem; }
