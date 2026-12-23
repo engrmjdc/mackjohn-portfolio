@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero mock-ups · Mack John Dela Cruz</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Archivo:wdth,wght@75..125,500..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* ── Shared ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; }
+button { font: inherit; }
+:root { --ok: #8fd3a8; --flag: #f0a06a; --out: cubic-bezier(.16,1,.3,1); --mono: "JetBrains Mono", ui-monospace, monospace; }
+.mm-wrap { width: min(100% - 3rem, 78rem); margin-inline: auto; }
+@media (max-width: 600px) { .mm-wrap { width: calc(100% - 2.5rem); } }
+.mm-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; }
+.mm-top strong { font-weight: 700; font-size: 1.0625rem; letter-spacing: -.01em; }
+.mm-top nav { display: flex; gap: 1.75rem; font-size: .9375rem; }
+.mm-top nav a { color: inherit; text-decoration: none; opacity: .75; transition: opacity .2s; }
+.mm-top nav a:hover { opacity: 1; }
+@media (max-width: 760px) { .mm-top nav { display: none; } }
+.mm-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; padding: 0 1.375rem; border-radius: 99px; border: 1.5px solid currentColor; background: none; color: inherit; font-weight: 600; text-decoration: none; cursor: pointer; transition: transform .2s var(--out), background-color .2s, color .2s; -webkit-tap-highlight-color: transparent; }
+.mm-btn:active { transform: scale(.97); }
+.mm-btn { white-space: nowrap; }
+@media (max-width: 600px) { .mm-top .mm-btn { min-height: 2.5rem; padding: 0 1rem; font-size: .9375rem; } .mm-top strong { font-size: .9375rem; } }
+.mm-btn:focus-visible, .mm-focus:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.mm-sample { font-family: var(--mono); font-size: .6875rem; letter-spacing: .02em; opacity: .7; }
+@keyframes mm-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes mm-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; } }
+
+/* ── V1 · Test case (light, editorial) ─────────────── */
+.v1 { --bg: #f6f6f3; --ink: #0b0b0d; --soft: #45454c; --line: #dddcd7; --card: #fff; min-height: 100vh; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.55 Onest, system-ui, sans-serif; padding-bottom: 6rem; }
+.v1 .mm-btn.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.v1 .mm-btn:hover { transform: translateY(-2px); }
+.v1-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3.5rem; align-items: center; padding-top: 3.5rem; }
+@media (max-width: 960px) { .v1-grid { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 1.5rem; } }
+.v1-role { font-size: .9375rem; color: var(--soft); margin: 0 0 1.25rem; text-wrap: balance; }
+.v1 h1 { margin: 0 0 1.5rem; font-size: clamp(2.75rem, 5.6vw, 4.75rem); line-height: 1; letter-spacing: -.045em; font-weight: 800; text-wrap: balance; }
+.v1 h1 em { font-style: normal; color: var(--soft); }
+.v1-copy > p { max-width: 44ch; margin: 0 0 2rem; font-size: 1.25rem; line-height: 1.5; color: var(--soft); }
+.v1-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.v1-creds { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 2rem; font-size: .875rem; color: var(--soft); }
+.v1-creds span::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: .5rem; border-radius: 50%; background: var(--ink); vertical-align: 1px; }
+.v1-copy > * { animation: mm-rise .7s var(--out) both; }
+.v1-copy > :nth-child(2) { animation-delay: .06s; } .v1-copy > :nth-child(3) { animation-delay: .12s; } .v1-copy > :nth-child(4) { animation-delay: .18s; } .v1-copy > :nth-child(5) { animation-delay: .24s; }
+.v1-video { position: relative; border-radius: 20px; overflow: hidden; background: #111; box-shadow: 0 30px 70px -30px rgba(11,11,13,.45); animation: mm-rise .8s var(--out) .15s both; }
+.v1-video video { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.v1-face { position: absolute; top: .875rem; right: .875rem; width: 4.5rem; aspect-ratio: 4/5; border-radius: 12px; overflow: hidden; border: 2px solid #fff; }
+.v1-face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; filter: grayscale(1); }
+.v1-play { position: absolute; left: 1rem; bottom: 1rem; display: inline-flex; align-items: center; gap: .625rem; padding: .375rem 1rem .375rem .375rem; border: 0; border-radius: 99px; background: #fff; color: var(--ink); font-weight: 600; cursor: pointer; transition: transform .2s var(--out); }
+.v1-play:active { transform: scale(.96); }
+.v1-play i { width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
+.v1-play i::after { content: ""; margin-left: 3px; border: 7px solid transparent; border-left: 11px solid #fff; border-right: 0; }
+.v1-video.playing .v1-play, .v1-video.playing .v1-face { opacity: 0; pointer-events: none; transition: opacity .25s; }
+.v1-case { margin-top: 4rem; border: 1px solid var(--line); border-radius: 20px; background: var(--card); overflow: hidden; animation: mm-rise .8s var(--out) .3s both; }
+.v1-case header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1rem 1.5rem; border-bottom: 1px solid var(--line); font-size: .875rem; color: var(--soft); }
+.v1-case header b { font-family: var(--mono); font-weight: 500; color: var(--ink); }
+.v1-steps { display: grid; grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 760px) { .v1-steps { grid-template-columns: 1fr; } }
+.v1-step { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; padding: 1.5rem; border: 0; border-left: 1px solid var(--line); background: none; color: inherit; text-align: left; cursor: pointer; text-decoration: none; transition: background-color .2s; }
+.v1-step:first-child { border-left: 0; }
+@media (max-width: 760px) { .v1-step { border-left: 0; border-top: 1px solid var(--line); } .v1-step:first-child { border-top: 0; } }
+.v1-step:hover { background: #fafaf8; }
+.v1-dot { grid-row: span 2; width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; transition: background-color .3s, border-color .3s; }
+.v1-dot::after { content: ""; width: 9px; height: 5px; border: solid var(--ink); border-width: 0 0 2px 2px; transform: rotate(-45deg) scale(0); margin-top: -2px; transition: transform .35s var(--out); }
+.v1-step.pass .v1-dot { background: var(--ok); border-color: var(--ok); }
+.v1-step.pass .v1-dot::after { transform: rotate(-45deg) scale(1); }
+.v1-step strong { font-weight: 600; }
+.v1-step small { color: var(--soft); font-size: .875rem; }
+.v1-step small b { font-family: var(--mono); font-weight: 500; font-size: .75rem; color: var(--ink); margin-right: .375rem; }
+.v1-step .st { font-family: var(--mono); font-size: .75rem; color: var(--soft); }
+.v1-step.pass .st { color: #1f6b3d; }
+
+/* ── V2 · Release gate (dark, interactive pipeline) ─── */
+.v2 { --bg: #0b0b0d; --ink: #f4f4f5; --soft: #a9a9b0; --line: #26262b; --raise: #141417; min-height: 100vh; background: radial-gradient(900px 520px at 78% -10%, rgba(255,255,255,.07), transparent 60%), var(--bg); color: var(--ink); font: 400 1.0625rem/1.55 Onest, system-ui, sans-serif; padding-bottom: 6rem; }
+.v2 .mm-btn.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.v2-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 3rem; align-items: center; padding-top: 3rem; }
+@media (max-width: 960px) { .v2-grid { grid-template-columns: 1fr; padding-top: 1rem; gap: 2rem; } }
+.v2-role { font-family: var(--mono); font-size: .75rem; color: var(--soft); margin: 0 0 1.25rem; text-wrap: balance; }
+.v2 h1 { margin: 0 0 1.25rem; font: 800 clamp(2.75rem, 5.4vw, 4.75rem)/0.98 "Bricolage Grotesque", Onest, sans-serif; letter-spacing: -.04em; text-wrap: balance; }
+.v2-copy > p { max-width: 42ch; margin: 0 0 1.75rem; color: var(--soft); font-size: 1.1875rem; }
+.v2-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.v2-cert { display: inline-flex; align-items: center; gap: .625rem; margin-top: 1.75rem; padding: .5rem .875rem; border: 1px solid var(--line); border-radius: 99px; font-size: .875rem; color: var(--soft); }
+.v2-cert b { color: var(--ink); font-weight: 600; }
+.v2-cert i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+.v2-copy > * { animation: mm-rise .7s var(--out) both; }
+.v2-copy > :nth-child(2) { animation-delay: .06s; } .v2-copy > :nth-child(3) { animation-delay: .12s; } .v2-copy > :nth-child(4) { animation-delay: .18s; } .v2-copy > :nth-child(5) { animation-delay: .24s; }
+.v2-video { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); animation: mm-rise .8s var(--out) .12s both; }
+.v2-video video { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.v2-play { position: absolute; left: 1rem; bottom: 1rem; display: inline-flex; align-items: center; gap: .625rem; padding: .375rem 1rem .375rem .375rem; border: 0; border-radius: 99px; background: var(--ink); color: var(--bg); font-weight: 600; cursor: pointer; transition: transform .2s var(--out); }
+.v2-play:active { transform: scale(.96); }
+.v2-play i { width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--ok); display: grid; place-items: center; }
+.v2-play i::after { content: ""; margin-left: 3px; border: 7px solid transparent; border-left: 11px solid var(--bg); border-right: 0; }
+.v2-video.playing .v2-play, .v2-video.playing .v2-face { opacity: 0; pointer-events: none; transition: opacity .25s; }
+.v2-face { position: absolute; top: 1rem; right: 1rem; width: clamp(4.5rem, 9vw, 7rem); aspect-ratio: 4/5; margin: 0; overflow: hidden; border-radius: 14px; border: 1px solid #3a3a40; box-shadow: 0 18px 40px -16px rgba(0,0,0,.9); }
+.v2-face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; filter: grayscale(1) contrast(1.05); }
+.v2-scan { position: absolute; left: 0; right: 0; top: 4%; height: 2px; background: var(--ink); opacity: .7; animation: v2-scan 4.6s ease-in-out infinite; }
+@keyframes v2-scan { 50% { top: 94%; } }
+.v2-creds { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: .5rem; justify-items: start; }
+.v2-creds li { display: inline-flex; align-items: center; gap: .625rem; padding: .5rem .875rem; border: 1px solid var(--line); border-radius: 99px; font-size: .875rem; color: var(--soft); }
+.v2-creds b { color: var(--ink); font-weight: 600; }
+.v2-creds i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+@media (max-width: 600px) { .v2-creds li { border-radius: 14px; flex-wrap: wrap; } }
+.v2-gate { margin-top: 3.5rem; border: 1px solid var(--line); border-radius: 20px; background: var(--raise); animation: mm-rise .8s var(--out) .28s both; }
+.v2-gate header { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: 1rem 1.5rem; border-bottom: 1px solid var(--line); font-size: .875rem; color: var(--soft); }
+.v2-gate header b { color: var(--ink); font-weight: 600; }
+.v2-track { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); padding: 1.75rem 1.5rem 1.25rem; }
+.v2-track::before { content: ""; position: absolute; left: calc(1.5rem + 10%); right: calc(1.5rem + 10%); top: calc(1.75rem + 1.125rem); height: 2px; background: var(--line); }
+.v2-fill { position: absolute; left: calc(1.5rem + 10%); top: calc(1.75rem + 1.125rem); height: 2px; width: 0; background: var(--ok); transition: width .5s var(--out); }
+.v2-node { position: relative; display: flex; flex-direction: column; align-items: center; gap: .625rem; padding: 0 .25rem; border: 0; background: none; color: var(--soft); cursor: pointer; text-align: center; font-size: .875rem; line-height: 1.25; transition: color .2s; }
+.v2-node i { width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 2px solid var(--line); background: var(--bg); display: grid; place-items: center; transition: border-color .3s, background-color .3s, transform .25s var(--out); }
+.v2-node i::after { content: ""; width: 10px; height: 5px; border: solid var(--bg); border-width: 0 0 2px 2px; transform: rotate(-45deg) scale(0); margin-top: -2px; transition: transform .3s var(--out); }
+.v2-node.pass i { border-color: var(--ok); background: var(--ok); }
+.v2-node.pass i::after { transform: rotate(-45deg) scale(1); }
+.v2-node.sel { color: var(--ink); }
+.v2-node.sel i { transform: scale(1.12); box-shadow: 0 0 0 5px rgba(143,211,168,.15); }
+.v2-node:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 8px; }
+.v2-detail { display: grid; grid-template-columns: 13rem 1fr; gap: 1.5rem; padding: 1.25rem 1.5rem 1.5rem; border-top: 1px solid var(--line); min-height: 9.5rem; }
+@media (max-width: 760px) { .v2-detail { grid-template-columns: 1fr; gap: .5rem; } .v2-node { font-size: .75rem; } .v2-node span { max-width: 5.5em; } }
+.v2-detail h3 { margin: 0; font: 700 1.375rem/1.2 "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; }
+.v2-detail .where { margin-top: .375rem; font-family: var(--mono); font-size: .75rem; color: var(--soft); }
+.v2-detail ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .5rem; align-content: start; }
+.v2-detail li { display: flex; gap: .75rem; color: #d4d4d8; animation: mm-rise .35s var(--out) both; }
+.v2-detail li:nth-child(2) { animation-delay: .05s; } .v2-detail li:nth-child(3) { animation-delay: .1s; }
+.v2-detail li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: .6em; border-radius: 50%; background: var(--ok); }
+.v2-detail li b { color: var(--ink); font-weight: 600; }
+
+/* ── V3 · The catch (inspection lens) ───────────────── */
+.v3 { --bg: #e9e9e6; --ink: #0b0b0d; --soft: #4a4a52; --line: #cfcfca; min-height: 100vh; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.55 Onest, system-ui, sans-serif; padding-bottom: 6rem; overflow-x: hidden; }
+.v3 .mm-btn.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.v3-head { text-align: center; padding-top: 2.5rem; }
+.v3-role { font-size: .9375rem; color: var(--soft); margin: 0 0 1rem; }
+.v3 h1 { margin: 0 auto 1.25rem; max-width: 14ch; font: 850 clamp(3rem, 7.4vw, 6.5rem)/.92 Archivo, Onest, sans-serif; font-stretch: 112%; letter-spacing: -.035em; text-wrap: balance; }
+.v3-head > p { max-width: 50ch; margin: 0 auto 1.75rem; color: var(--soft); font-size: 1.1875rem; }
+.v3-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+.v3-head > * { animation: mm-rise .7s var(--out) both; }
+.v3-head > :nth-child(2) { animation-delay: .06s; } .v3-head > :nth-child(3) { animation-delay: .12s; } .v3-head > :nth-child(4) { animation-delay: .18s; } .v3-head > :nth-child(5) { animation-delay: .24s; }
+.v3-head > .v3-cert { margin: 1.5rem auto 0; font-size: .875rem; color: var(--soft); }
+.v3-cert b { color: var(--ink); font-weight: 600; }
+.v3-bench { position: relative; margin: 3.5rem auto 0; max-width: 60rem; animation: mm-rise .8s var(--out) .3s both; }
+.v3-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .75rem; font-size: .875rem; color: var(--soft); }
+.v3-count { font-family: var(--mono); font-size: .8125rem; color: var(--ink); white-space: nowrap; align-self: center; }
+.v3-tool { white-space: nowrap; }
+.v3-count b { font-weight: 500; color: #a8541d; }
+.v3-tools { display: flex; gap: .5rem; }
+.v3-tool { display: inline-flex; align-items: center; gap: .375rem; min-height: 2.25rem; padding: 0 .875rem; border-radius: 99px; border: 1px solid var(--line); background: #f6f6f3; color: var(--ink); font-size: .8125rem; font-weight: 500; cursor: pointer; transition: transform .15s var(--out); }
+.v3-tool:active { transform: scale(.96); }
+.v3-screen { position: relative; border-radius: 18px; background: #fff; border: 1px solid var(--line); box-shadow: 0 40px 80px -40px rgba(11,11,13,.45); overflow: hidden; cursor: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+@media (hover: none) { .v3-screen { cursor: auto; } }
+.v3-app { display: grid; grid-template-columns: 1.2fr 1fr; min-height: 22rem; }
+@media (max-width: 760px) { .v3-app { grid-template-columns: 1fr; } }
+.v3-pane { padding: 1.5rem 1.5rem 4.5rem; }
+.v3-pane + .v3-pane { border-left: 1px solid #ececea; background: #fafaf8; }
+@media (max-width: 760px) { .v3-pane + .v3-pane { border-left: 0; border-top: 1px solid #ececea; } }
+.v3-pane h4 { margin: 0 0 1rem; font-size: .8125rem; font-weight: 600; color: #6b6b73; letter-spacing: .01em; }
+.v3-line { display: flex; justify-content: space-between; padding: .5rem 0; border-bottom: 1px solid #f0f0ee; font-size: .9375rem; }
+.v3-line.total { border: 0; font-weight: 700; font-size: 1.0625rem; }
+.v3-field { margin-top: .875rem; }
+.v3-field label { display: block; font-size: .75rem; color: #6b6b73; margin-bottom: .25rem; }
+.v3-field div { height: 2.25rem; border-radius: 8px; border: 1px solid #e2e2df; padding: .4rem .625rem; font-size: .875rem; color: #9a9aa2; }
+.v3-pay { margin-top: 1rem; height: 2.5rem; border-radius: 10px; background: #0b0b0d; color: #fff; display: grid; place-items: center; font-size: .875rem; font-weight: 600; }
+.v3-msg { padding: .75rem .875rem; border-radius: 12px; font-size: .9375rem; line-height: 1.45; margin-bottom: .625rem; }
+.v3-msg.user { background: #ececea; margin-left: 2.5rem; }
+.v3-msg.bot { background: #fff; border: 1px solid #ececea; margin-right: 1.5rem; }
+.v3-msg small { display: block; font-family: var(--mono); font-size: .6875rem; color: #8a8a92; margin-bottom: .25rem; }
+/* Defects: marked only once the lens has passed over them */
+.v3-bug { position: relative; border-radius: 4px; transition: box-shadow .3s; }
+.v3-bug.found { box-shadow: 0 0 0 2px var(--flag); background: rgba(240,160,106,.12); }
+.v3-note { position: absolute; z-index: 3; left: 0; top: calc(100% + 8px); width: max-content; max-width: 15rem; padding: .5rem .625rem; border-radius: 8px; background: #0b0b0d; color: #fff; font: 500 .75rem/1.35 Onest, sans-serif; opacity: 0; transform: translateY(-4px) scale(.97); transform-origin: top left; transition: opacity .2s, transform .25s var(--out); pointer-events: none; }
+.v3-note b { color: var(--flag); font-family: var(--mono); font-weight: 500; margin-right: .25rem; }
+.v3-bug.found .v3-note { opacity: 1; transform: none; }
+.v3-bug.right .v3-note { left: auto; right: 0; transform-origin: top right; }
+.v3-bug.mid .v3-note { left: 50%; transform: translate(-50%, -4px) scale(.97); transform-origin: top center; }
+.v3-bug.mid.found .v3-note { transform: translateX(-50%); }
+.v3-bug.block { display: block; }
+.v3-lens { position: absolute; z-index: 4; left: 0; top: 0; width: 132px; height: 132px; margin: -66px 0 0 -66px; border-radius: 50%; border: 2px solid #0b0b0d; box-shadow: 0 0 0 9999px rgba(11,11,13,.06), inset 0 0 0 6px rgba(255,255,255,.6); pointer-events: none; opacity: 0; transition: opacity .2s; }
+.v3-lens::after { content: ""; position: absolute; right: -26px; bottom: -26px; width: 34px; height: 4px; background: #0b0b0d; border-radius: 2px; transform: rotate(45deg); transform-origin: left center; }
+.v3-screen.scanning .v3-lens { opacity: 1; }
+.v3-done { position: absolute; inset: auto 1rem 1rem auto; z-index: 5; padding: .625rem 1rem; border-radius: 12px; background: #0b0b0d; color: #fff; font-size: .875rem; opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .35s var(--out); pointer-events: none; }
+.v3-done b { color: var(--ok); }
+.v3-screen.all .v3-done { opacity: 1; transform: none; }
+@media (max-width: 760px) { .v3-done { inset: .75rem .75rem auto auto; padding: .5rem .75rem; font-size: .8125rem; } }
+.v3-dialog { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 1.25rem; background: rgba(11,11,13,.8); animation: mm-fade .2s both; }
+.v3-dialog[hidden] { display: none; }
+.v3-dialog > div { width: min(100%, 64rem); animation: mm-rise .3s var(--out) both; }
+.v3-dialog video { width: 100%; border-radius: 14px; }
+.v3-dialog button { margin: 0 0 .75rem auto; display: flex; }
+</style>
+</head>
+<body>
+<main id="stage"></main>
+
+<nav class="proto-picker" aria-label="Prototype variants">
+  <span class="proto-picker-highlight" aria-hidden="true"></span>
+  <button class="proto-picker-item" data-active aria-current="true">Test case</button>
+  <button class="proto-picker-item">Release gate</button>
+  <button class="proto-picker-item">The catch</button>
+  <span class="proto-picker-divider" aria-hidden="true"></span>
+  <button class="proto-picker-item proto-picker-replay" aria-label="Replay animation (R)">↻</button>
+</nav>
+
+<style>
+.proto-picker { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 2147483647; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(10, 10, 10, 0.82); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset, 0 8px 24px rgba(0, 0, 0, 0.24), 0 2px 6px rgba(0, 0, 0, 0.12); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; line-height: 1; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; }
+.proto-picker-highlight { position: absolute; top: 4px; left: 0; height: 28px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); }
+.proto-picker[data-ready] .proto-picker-highlight { transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1), width 250ms cubic-bezier(0.23, 1, 0.32, 1); }
+@media (prefers-reduced-motion: reduce) { .proto-picker[data-ready] .proto-picker-highlight { transition: none; } }
+.proto-picker-item { position: relative; display: flex; align-items: center; height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: rgba(255, 255, 255, 0.55); font: inherit; cursor: pointer; transition: color 150ms ease-out, transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+@media (hover: hover) and (pointer: fine) { .proto-picker-item:hover { color: rgba(255, 255, 255, 0.85); } }
+.proto-picker-item:active { transform: scale(0.97); }
+.proto-picker-item:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.4); outline-offset: 2px; }
+.proto-picker-item[data-active] { color: #fff; }
+.proto-picker-divider { width: 1px; height: 16px; margin: 0 4px; background: rgba(255, 255, 255, 0.12); }
+.proto-picker-replay { padding: 0 10px; font-size: 14px; }
+</style>
+
+<script>
+const A = '../../assets/';
+const VIDEO = `<video playsinline preload="metadata" poster="${A}media/mack-john-portfolio-poster.jpg"><source src="${A}media/mack-john-portfolio.mp4" type="video/mp4"><track kind="captions" src="${A}media/mack-john-portfolio.en.vtt" srclang="en" label="English"></video>`;
+const NAME = 'Engr. Mack John Dela Cruz, ECE';
+const NAV = `<nav aria-label="Main"><a href="#">Work</a><a href="#">Experience</a><a href="#">AI</a><a href="#">About</a></nav>`;
+const MAIL = 'mailto:mjdelacruz.work@gmail.com';
+const CERT = 'Certified AI-Empowered SAFe 6 Practitioner';
+
+/* V1 — Test case */
+function v1() { return `
+<div class="v1"><div class="mm-wrap">
+  <header class="mm-top"><strong>${NAME}</strong>${NAV}<a class="mm-btn" href="${MAIL}">Email me</a></header>
+  <div class="v1-grid">
+    <div class="v1-copy">
+      <p class="v1-role">AI Test Engineer · QA Automation Engineer · Cebu City</p>
+      <h1>I test software the way <em>your customers will use it.</em></h1>
+      <p>Manual and regression testing first, then UI and API automation with Playwright, Selenium, Pytest and Postman. I also test AI voice agents and AI-powered CRMs, and build my own apps.</p>
+      <div class="v1-actions"><button class="mm-btn solid" data-play>Watch the 1-minute video</button><a class="mm-btn" href="#">See my work</a></div>
+      <div class="v1-creds"><span>${CERT}</span><span>Licensed Electronics Engineer</span></div>
+    </div>
+    <div class="v1-video" data-video>${VIDEO}<figure class="v1-face" style="margin:0"><img src="${A}mack-john-portrait.jpg" alt="Mack John Dela Cruz"></figure><button class="v1-play" data-play><i aria-hidden="true"></i>Play · 63 s</button></div>
+  </div>
+  <section class="v1-case" aria-label="Test case: hire a QA engineer">
+    <header><span><b>TC-001</b> &nbsp;Hire a QA engineer</span><span data-result>Running 0 / 3</span></header>
+    <div class="v1-steps">
+      <button class="v1-step mm-focus" data-play><span class="v1-dot"></span><strong>Watch the 1-minute video</strong><small><b>Expected</b>You know what I test and how.</small></button>
+      <a class="v1-step mm-focus" href="#"><span class="v1-dot"></span><strong>Check the evidence</strong><small><b>Expected</b>Real tests, real repos, real results.</small></a>
+      <a class="v1-step mm-focus" href="${MAIL}"><span class="v1-dot"></span><strong>Email me</strong><small><b>Expected</b>We talk about your product.</small></a>
+    </div>
+  </section>
+</div></div>`; }
+function v1init(root) {
+  const steps = [...root.querySelectorAll('.v1-step')], res = root.querySelector('[data-result]');
+  steps.forEach((s, i) => setTimeout(() => { s.classList.add('pass'); res.textContent = i === 2 ? 'Passed 3 / 3' : `Running ${i + 1} / 3`; }, 700 + i * 450));
+}
+
+/* V2 — Release gate: every line below is from the resume or the live site. */
+const GATES = [
+  { n: 'Manual QA', h: 'Manual and regression testing', w: 'Xerox · Accenture', l: ['<b>100+ regression scenarios</b> for inbound and outbound AI voice agents: functional, negative, boundary and exploratory.', '<b>150+ test cases</b> and 100+ scenarios designed for an insurance application.', '<b>100 to 300+ test cases</b> run per sprint across Salesforce UI and backend workflows.'] },
+  { n: 'API', h: 'API testing', w: 'Xerox', l: ['Contact-enrollment API tests in <b>Postman</b>, with reusable environments and CLI reports.', 'Covers <b>HMAC authentication</b>, invalid inputs, sequence references, duplicate requests and idempotency.'] },
+  { n: 'UI automation', h: 'UI automation', w: 'Xerox · personal repo', l: ['<b>100+ conversation scenarios</b> automated with Python, Playwright and Pytest.', 'Public Playwright repo: <b>11 tests</b> with page objects, run by GitHub Actions on every change.', 'Selenium WebDriver for browser automation.'] },
+  { n: 'AI evaluation', h: 'AI evaluation', w: 'Xerox · Accenture', l: ['Voice-agent answers checked for <b>grounding, intent and policy compliance</b>; transfers, callbacks and dispositions verified.', 'Gemini outputs evaluated for factual accuracy, with fixes retested.', 'Prompt injection and guardrail testing during an AI security hackathon.'] },
+  { n: 'Release', h: 'Release', w: 'Accenture', l: ['Contributed to <b>zero critical production defect leakage</b> on an insurance application.', 'Backend data verified with SQL and SOQL before sign-off.'] },
+];
+function v2() { return `
+<div class="v2"><div class="mm-wrap">
+  <header class="mm-top"><strong>${NAME}</strong>${NAV}<a class="mm-btn" href="${MAIL}">Email me</a></header>
+  <div class="v2-grid">
+    <div class="v2-copy">
+      <p class="v2-role">AI Test Engineer · QA Automation Engineer · Cebu City</p>
+      <h1>I test every step between a build and a release.</h1>
+      <p>Manual QA, API testing and UI automation for web apps, AI voice agents and AI-powered CRMs. Two years across Accenture and Xerox.</p>
+      <ul class="v2-creds"><li><i></i><b>${CERT}</b><span>Scaled Agile</span></li><li><i></i><b>Licensed Electronics Engineer (ECE)</b><span>PRC</span></li></ul>
+    </div>
+    <div class="v2-video" data-video>${VIDEO}<figure class="v2-face"><img src="${A}mack-john-portrait.jpg" alt="Mack John Dela Cruz"><i class="v2-scan" aria-hidden="true"></i></figure><button class="v2-play" data-play><i aria-hidden="true"></i>Play · 63 s</button></div>
+  </div>
+  <section class="v2-gate" aria-label="How I test, gate by gate">
+    <header><span><b>How I test</b> · tap a gate</span><span data-gstate>0 / 5 passed</span></header>
+    <div class="v2-track"><span class="v2-fill"></span>${GATES.map((g, i) => `<button class="v2-node" data-g="${i}"><i></i><span>${g.n}</span></button>`).join('')}</div>
+    <div class="v2-detail" aria-live="polite"></div>
+  </section>
+</div></div>`; }
+function v2init(root) {
+  const nodes = [...root.querySelectorAll('.v2-node')], fill = root.querySelector('.v2-fill'), det = root.querySelector('.v2-detail'), st = root.querySelector('[data-gstate]');
+  const track = root.querySelector('.v2-track');
+  let auto = true;
+  const show = i => {
+    nodes.forEach((n, j) => n.classList.toggle('sel', j === i));
+    const g = GATES[i];
+    det.innerHTML = `<div><h3>${g.h}</h3><div class="where">${g.w}</div></div><ul>${g.l.map(x => `<li><span>${x}</span></li>`).join('')}</ul>`;
+  };
+  const passTo = i => {
+    nodes.forEach((n, j) => n.classList.toggle('pass', j <= i));
+    const a = nodes[0].getBoundingClientRect(), b = nodes[i].getBoundingClientRect();
+    fill.style.width = (b.left - a.left) + 'px';
+    st.textContent = `${i + 1} / 5 passed`;
+  };
+  nodes.forEach((n, i) => n.addEventListener('click', () => { auto = false; show(i); }));
+  show(0);
+  GATES.forEach((_, i) => setTimeout(() => { passTo(i); if (auto) show(i); }, 900 + i * 650));
+}
+
+/* V3 — The catch: an example screen with three planted defects. */
+function v3() { return `
+<div class="v3"><div class="mm-wrap">
+  <header class="mm-top"><strong>${NAME}</strong>${NAV}<a class="mm-btn" href="${MAIL}">Email me</a></header>
+  <div class="v3-head">
+    <p class="v3-role">AI Test Engineer · QA Automation Engineer · Cebu City</p>
+    <h1>I find the bug before your customers do.</h1>
+    <p>Manual QA, API testing and Playwright and Selenium automation, for web apps, AI voice agents and AI-powered CRMs.</p>
+    <div class="v3-actions"><button class="mm-btn solid" data-dialog>Watch the 1-minute video</button><a class="mm-btn" href="${MAIL}">Email me</a></div>
+    <p class="v3-cert"><b>${CERT}</b> · Licensed Electronics Engineer</p>
+  </div>
+  <section class="v3-bench" aria-label="Try it: find the defects">
+    <div class="v3-bar"><span>Move the lens over the screen to test it. <span class="mm-sample">Example screen</span></span><span class="v3-tools"><span class="v3-count">Defects found <b data-n>0</b> / 3</span><button class="v3-tool" data-auto>Run test</button><button class="v3-tool" data-snd aria-pressed="false">Sound off</button></span></div>
+    <div class="v3-screen">
+      <div class="v3-app">
+        <div class="v3-pane"><h4>Checkout</h4>
+          <div class="v3-line"><span>Running shoes ×2</span><span>₱4,400</span></div>
+          <div class="v3-line"><span>Socks ×1</span><span>₱350</span></div>
+          <div class="v3-line total"><span>Total</span><span class="v3-bug right" data-bug><span>₱4,570</span><span class="v3-note"><b>BUG-1</b>Total should be ₱4,750. Items don't add up.</span></span></div>
+          <div class="v3-field"><label>Postal code</label><div>Optional</div></div>
+          <div class="v3-pay"><span class="v3-bug mid" data-bug>Pay now<span class="v3-note"><b>BUG-2</b>Pay is enabled with an empty postal code. Validation missing.</span></span></div>
+        </div>
+        <div class="v3-pane"><h4>Support chat · AI agent</h4>
+          <div class="v3-msg user">Can I return shoes I've already worn?</div>
+          <div class="v3-msg bot"><small>AI agent</small><span class="v3-bug block" data-bug>Yes! Full refund within 90 days, no questions asked.<span class="v3-note"><b>BUG-3</b>The policy is 30 days for unworn items. The agent made this up.</span></span></div>
+        </div>
+      </div>
+      <span class="v3-lens"></span>
+      <div class="v3-done"><b>3 / 3 caught</b> before release.</div>
+    </div>
+  </section>
+</div>
+<div class="v3-dialog" hidden><div><button class="mm-btn" style="color:#fff" data-close>Close</button>${VIDEO.replace('<video', '<video controls')}</div></div>
+</div>`; }
+function v3init(root) {
+  const scr = root.querySelector('.v3-screen'), lens = root.querySelector('.v3-lens'), bugs = [...root.querySelectorAll('[data-bug]')], n = root.querySelector('[data-n]');
+  const sndBtn = root.querySelector('[data-snd]');
+  let snd = false, ctx;
+  const tick = () => { if (!snd) return; ctx = ctx || new AudioContext(); const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = 880; g.gain.setValueAtTime(.0001, ctx.currentTime); g.gain.exponentialRampToValueAtTime(.08, ctx.currentTime + .01); g.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + .18); o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + .2); };
+  sndBtn.addEventListener('click', () => { snd = !snd; sndBtn.textContent = snd ? 'Sound on' : 'Sound off'; sndBtn.setAttribute('aria-pressed', snd); });
+  const check = (x, y) => {
+    const r = scr.getBoundingClientRect();
+    lens.style.transform = `translate(${x - r.left}px, ${y - r.top}px)`;
+    bugs.forEach(b => {
+      if (b.classList.contains('found')) return;
+      const q = b.getBoundingClientRect(), cx = Math.max(q.left, Math.min(x, q.right)), cy = Math.max(q.top, Math.min(y, q.bottom));
+      if (Math.hypot(x - cx, y - cy) < 40) { b.classList.add('found'); tick(); }
+    });
+    const f = bugs.filter(b => b.classList.contains('found')).length;
+    n.textContent = f; scr.classList.toggle('all', f === 3);
+  };
+  scr.addEventListener('pointerenter', () => scr.classList.add('scanning'));
+  scr.addEventListener('pointerleave', () => scr.classList.remove('scanning'));
+  scr.addEventListener('pointermove', e => { scr.classList.add('scanning'); check(e.clientX, e.clientY); });
+  root.querySelector('[data-auto]').addEventListener('click', () => {
+    bugs.forEach(b => b.classList.remove('found')); check(-999, -999);
+    scr.classList.add('scanning');
+    bugs.forEach((b, i) => setTimeout(() => { const q = b.getBoundingClientRect(); check(q.left + q.width / 2, q.top + q.height / 2); if (i === 2) setTimeout(() => scr.classList.remove('scanning'), 700); }, 250 + i * 700));
+  });
+  const dlg = root.querySelector('.v3-dialog'), dv = dlg.querySelector('video');
+  root.querySelector('[data-dialog]').addEventListener('click', () => { dlg.hidden = false; dv.play(); dlg.querySelector('[data-close]').focus(); });
+  const close = () => { dv.pause(); dlg.hidden = true; };
+  dlg.querySelector('[data-close]').addEventListener('click', close);
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+  document.addEventListener('keydown', function esc(e) { if (!root.isConnected) return document.removeEventListener('keydown', esc); if (e.key === 'Escape' && !dlg.hidden) close(); });
+}
+
+/* Shared: inline video play buttons (V1, V2) */
+function wireVideo(root) {
+  const box = root.querySelector('[data-video]'); if (!box) return;
+  const v = box.querySelector('video');
+  root.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', () => { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); v.controls = true; v.play(); }));
+  v.addEventListener('play', () => box.classList.add('playing'));
+  v.addEventListener('ended', () => box.classList.remove('playing'));
+}
+
+const variants = [v1, v2, v3];
+const inits = [v1init, v2init, v3init];
+
+// ── Picker wiring (PICKER.md reference, plus per-variant init after mount) ──
+const stage = document.getElementById('stage');
+const picker = document.querySelector('.proto-picker');
+const highlight = picker.querySelector('.proto-picker-highlight');
+const items = [...picker.querySelectorAll('.proto-picker-item:not(.proto-picker-replay)')];
+const replay = picker.querySelector('.proto-picker-replay');
+let current = 0;
+function moveHighlight() { const el = items[current]; highlight.style.width = el.offsetWidth + 'px'; highlight.style.transform = `translateX(${el.offsetLeft}px)`; }
+function mount(i) { stage.innerHTML = ''; requestAnimationFrame(() => { stage.innerHTML = variants[i](); wireVideo(stage); inits[i](stage); }); }
+function setActive(i) {
+  if (i < 0 || i >= variants.length) return;
+  current = i;
+  items.forEach((el, j) => { el.toggleAttribute('data-active', j === i); if (j === i) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current'); });
+  moveHighlight();
+  const url = new URL(location); url.searchParams.set('v', i + 1); history.replaceState(null, '', url);
+  mount(i);
+}
+items.forEach((el, i) => el.addEventListener('click', () => setActive(i)));
+replay?.addEventListener('click', () => mount(current));
+window.addEventListener('resize', moveHighlight);
+document.addEventListener('keydown', (e) => {
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const num = parseInt(e.key, 10);
+  if (num >= 1 && num <= variants.length) setActive(num - 1);
+  else if (e.key === 'ArrowRight') setActive((current + 1) % variants.length);
+  else if (e.key === 'ArrowLeft') setActive((current - 1 + variants.length) % variants.length);
+  else if (e.key === 'r' || e.key === 'R') mount(current);
+});
+const requested = parseInt(new URLSearchParams(location.search).get('v'), 10);
+setActive(requested >= 1 && requested <= variants.length ? requested - 1 : 0);
+requestAnimationFrame(() => requestAnimationFrame(() => picker.setAttribute('data-ready', '')));
+</script>
+</body>
+</html>

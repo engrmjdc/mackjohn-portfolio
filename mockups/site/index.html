@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full-site mock-up · Release gate · Mack John Dela Cruz</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+:root { --bg: #0b0b0d; --raise: #141417; --deep: #101013; --ink: #f4f4f5; --soft: #a9a9b0; --dim: #7c7c85; --line: #26262b; --ok: #8fd3a8; --flag: #f0a06a; --out: cubic-bezier(.16,1,.3,1); --mono: "JetBrains Mono", ui-monospace, monospace; --head: "Bricolage Grotesque", Onest, sans-serif; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.55 Onest, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+.wrap { width: min(100% - 3rem, 78rem); margin-inline: auto; }
+@media (max-width: 600px) { .wrap { width: calc(100% - 2.5rem); } }
+.btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 3rem; padding: 0 1.375rem; border-radius: 99px; border: 1.5px solid var(--ink); background: none; color: var(--ink); font: 600 1rem/1 Onest, sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .2s, color .2s, transform .2s var(--out); }
+.btn:hover { background: var(--ink); color: var(--bg); }
+.btn:active { transform: scale(.97); }
+.btn.solid { background: var(--ink); color: var(--bg); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.ext::after { content: "\2197"; margin-left: .3em; font-size: .85em; }
+.tag { font-family: var(--mono); font-size: .75rem; color: var(--dim); }
+.note { font-size: .8125rem; color: var(--dim); }
+.sec { padding-block: 6.5rem 0; }
+.sec > .wrap > h2, .h2 { font: 800 clamp(2.25rem, 4.6vw, 3.75rem)/1 var(--head); letter-spacing: -.035em; text-wrap: balance; }
+.lede { max-width: 46ch; margin-top: 1rem; color: var(--soft); font-size: 1.1875rem; }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--out), transform .7s var(--out); }
+.reveal.in { opacity: 1; transform: none; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+/* Top + hero */
+.top { position: sticky; top: 0; z-index: 30; background: rgba(11,11,13,.78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+.top.scrolled { border-color: var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.75rem; }
+.top strong { font-weight: 700; letter-spacing: -.01em; }
+.top nav { display: flex; gap: 1.75rem; font-size: .9375rem; }
+.top nav a { text-decoration: none; color: var(--soft); transition: color .2s; }
+.top nav a:hover { color: var(--ink); }
+@media (max-width: 860px) { .top nav { display: none; } }
+@media (max-width: 600px) { .top .btn { min-height: 2.5rem; padding: 0 1rem; font-size: .9375rem; } .top strong { font-size: .9375rem; } }
+.hero { background: radial-gradient(900px 520px at 78% -10%, rgba(255,255,255,.07), transparent 60%); }
+.hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 3rem; align-items: center; padding-top: 3rem; }
+@media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; padding-top: 1.5rem; gap: 2rem; } }
+.role { font-family: var(--mono); font-size: .75rem; color: var(--soft); margin-bottom: 1.25rem; text-wrap: balance; }
+h1 { font: 800 clamp(2.75rem, 5.4vw, 4.75rem)/.98 var(--head); letter-spacing: -.04em; text-wrap: balance; margin-bottom: 1.25rem; }
+.hero-copy > p { max-width: 42ch; color: var(--soft); font-size: 1.1875rem; }
+.hero-copy > * { animation: rise .7s var(--out) both; }
+.hero-copy > :nth-child(2) { animation-delay: .06s; } .hero-copy > :nth-child(3) { animation-delay: .12s; } .hero-copy > :nth-child(4) { animation-delay: .18s; }
+.creds { margin-top: 1.75rem; display: grid; gap: .5rem; justify-items: start; }
+.creds li { display: inline-flex; align-items: center; gap: .625rem; padding: .5rem .875rem; border: 1px solid var(--line); border-radius: 99px; font-size: .875rem; color: var(--soft); }
+.creds b { color: var(--ink); font-weight: 600; }
+.creds i, .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+@media (max-width: 600px) { .creds li { border-radius: 14px; flex-wrap: wrap; } }
+.video { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); animation: rise .8s var(--out) .12s both; }
+.video video { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.play { position: absolute; left: 1rem; bottom: 1rem; display: inline-flex; align-items: center; gap: .625rem; padding: .375rem 1rem .375rem .375rem; border: 0; border-radius: 99px; background: var(--ink); color: var(--bg); font: 600 1rem Onest, sans-serif; cursor: pointer; transition: transform .2s var(--out); }
+.play:active { transform: scale(.96); }
+.play i { width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--ok); display: grid; place-items: center; }
+.play i::after { content: ""; margin-left: 3px; border: 7px solid transparent; border-left: 11px solid var(--bg); border-right: 0; }
+.face { position: absolute; top: 1rem; right: 1rem; width: clamp(4.5rem, 9vw, 7rem); aspect-ratio: 4/5; margin: 0; overflow: hidden; border-radius: 14px; border: 1px solid #3a3a40; box-shadow: 0 18px 40px -16px rgba(0,0,0,.9); }
+.face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; filter: grayscale(1) contrast(1.05); }
+.scan { position: absolute; left: 0; right: 0; top: 4%; height: 2px; background: var(--ink); opacity: .7; animation: scan 4.6s ease-in-out infinite; }
+@keyframes scan { 50% { top: 94%; } }
+.video.playing .play, .video.playing .face { opacity: 0; pointer-events: none; transition: opacity .25s; }
+
+/* Gate */
+.gate { margin-top: 3.5rem; border: 1px solid var(--line); border-radius: 20px; background: var(--raise); }
+.gate header { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 1.5rem; border-bottom: 1px solid var(--line); font-size: .875rem; color: var(--soft); }
+.gate header b { color: var(--ink); font-weight: 600; }
+.track { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); padding: 1.75rem 1.5rem 1.25rem; }
+.track::before, .fill { content: ""; position: absolute; left: calc(1.5rem + 10%); top: calc(1.75rem + 1.125rem); height: 2px; }
+.track::before { right: calc(1.5rem + 10%); background: var(--line); }
+.fill { width: 0; background: var(--ok); transition: width .5s var(--out); }
+.node { position: relative; display: flex; flex-direction: column; align-items: center; gap: .625rem; padding: 0 .25rem; border: 0; background: none; color: var(--soft); cursor: pointer; font: 400 .875rem/1.25 Onest, sans-serif; text-align: center; transition: color .2s; }
+.node i { width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 2px solid var(--line); background: var(--bg); display: grid; place-items: center; transition: border-color .3s, background-color .3s, transform .25s var(--out); }
+.node i::after { content: ""; width: 10px; height: 5px; border: solid var(--bg); border-width: 0 0 2px 2px; transform: rotate(-45deg) scale(0); margin-top: -2px; transition: transform .3s var(--out); }
+.node.pass i { border-color: var(--ok); background: var(--ok); }
+.node.pass i::after { transform: rotate(-45deg) scale(1); }
+.node.sel { color: var(--ink); }
+.node.sel i { transform: scale(1.12); box-shadow: 0 0 0 5px rgba(143,211,168,.15); }
+.detail { display: grid; grid-template-columns: 13rem 1fr; gap: 1.5rem; padding: 1.25rem 1.5rem 1.5rem; border-top: 1px solid var(--line); min-height: 9.5rem; }
+@media (max-width: 760px) { .detail { grid-template-columns: 1fr; gap: .5rem; } .node { font-size: .75rem; } .node span { max-width: 5.5em; } }
+.detail h3 { font: 700 1.375rem/1.2 var(--head); letter-spacing: -.02em; }
+.detail .tag { display: block; margin-top: .375rem; }
+.detail ul { display: grid; gap: .5rem; align-content: start; }
+.detail li, .bul li { display: flex; gap: .75rem; color: #d4d4d8; }
+.detail li { animation: rise .35s var(--out) both; }
+.detail li::before, .bul li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: .6em; border-radius: 50%; background: var(--ok); }
+.detail b, .bul b { color: var(--ink); font-weight: 600; }
+
+/* Logo band */
+.band { overflow: hidden; white-space: nowrap; border-block: 1px solid var(--line); padding-block: 1.125rem; margin-top: 6.5rem; }
+.run { display: inline-block; font-size: 1.5rem; font-weight: 700; animation: slide 32s linear infinite; }
+.run span { display: inline-flex; align-items: center; gap: .75rem; margin-right: 3rem; color: var(--dim); vertical-align: middle; }
+.run svg { width: 1.5rem; height: 1.5rem; flex: none; fill: currentColor; }
+.run span:nth-child(9n+3) svg { width: 2rem; height: 2rem; }
+.run span:nth-child(9n+1), .run span:nth-child(9n+2) { color: #fff; }
+@keyframes slide { to { transform: translateX(-50%); } }
+body.paused .run, body.paused .scan { animation-play-state: paused; }
+
+/* Experience */
+.jobs { margin-top: 3rem; border-top: 1px solid var(--line); }
+.job { display: grid; grid-template-columns: 20rem 1fr; gap: 2rem; padding-block: 2.25rem; border-bottom: 1px solid var(--line); }
+@media (max-width: 860px) { .job { grid-template-columns: 1fr; gap: 1rem; } }
+.job h3 { font: 700 1.5rem/1.2 var(--head); letter-spacing: -.02em; }
+.job .who { margin-top: .375rem; color: var(--soft); }
+.job .tag { display: block; margin-top: .5rem; }
+.bul { display: grid; gap: .625rem; }
+
+/* Work */
+.feature { margin-top: 3rem; display: grid; grid-template-columns: 1fr 1.1fr; gap: 2rem; padding: 2rem; border-radius: 22px; border: 1px solid var(--line); background: var(--deep); }
+@media (max-width: 960px) { .feature { grid-template-columns: 1fr; padding: 1.5rem; } }
+.feature h3 { font: 800 clamp(1.75rem, 3vw, 2.5rem)/1.05 var(--head); letter-spacing: -.03em; }
+.feature p { margin-top: .875rem; color: var(--soft); }
+.feature .links { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; }
+.console { border-radius: 14px; border: 1px solid var(--line); background: var(--bg); padding: 1.25rem; font-family: var(--mono); font-size: .8125rem; }
+.console .row { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; font-family: Onest, sans-serif; font-size: .9375rem; }
+.console .ok { color: var(--ok); font-weight: 600; }
+.bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin-bottom: 1rem; }
+.bar i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .4s; }
+.log { display: grid; gap: .375rem; min-height: 9rem; color: #d4d4d8; }
+.log div { display: flex; justify-content: space-between; gap: 1rem; animation: rise .4s var(--out) both; }
+.log b { color: var(--ok); font-weight: 400; } .log em { color: var(--dim); font-style: normal; }
+.subhead { margin-top: 4.5rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.subhead h3 { font: 700 1.5rem/1.2 var(--head); letter-spacing: -.02em; }
+.tools { margin-top: 1.25rem; border-top: 1px solid var(--line); }
+.tool { display: grid; grid-template-columns: 1fr 1.4fr 15rem; gap: 2rem; align-items: baseline; padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
+@media (max-width: 860px) { .tool { grid-template-columns: 1fr; gap: .5rem; } .pill { justify-self: start; } }
+.tool h4 { margin: 0; font-size: 1.1875rem; font-weight: 600; }
+.tool p { color: var(--soft); }
+.pill { justify-self: end; padding: .3rem .75rem; border-radius: 99px; border: 1px solid var(--line); font-size: .8125rem; color: var(--soft); white-space: nowrap; }
+.pill.hot { border-color: rgba(143,211,168,.4); color: var(--ok); }
+.flow { margin-top: 1.25rem; display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: center; padding: 1.75rem 2rem; border-radius: 22px; border: 1px solid var(--line); background: var(--raise); }
+@media (max-width: 860px) { .flow { grid-template-columns: 1fr; padding: 1.5rem; } }
+.flow h4 { margin: 0 0 .5rem; font: 700 1.5rem/1.2 var(--head); letter-spacing: -.02em; }
+.flow p { color: var(--soft); }
+.flow .steps { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; font-size: .875rem; }
+.flow .steps span { padding: .5rem .875rem; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
+.flow .steps .arr { border: 0; background: none; padding: 0; color: var(--dim); }
+.flow .steps .you { border-color: rgba(143,211,168,.45); color: var(--ok); }
+.apps { margin-top: 1.25rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 960px) { .apps { grid-template-columns: 1fr; } }
+.app { display: flex; flex-direction: column; gap: .75rem; padding: 1.75rem; border-radius: 22px; border: 1px solid var(--line); background: var(--raise); }
+.app h4 { margin: 0; font: 800 1.75rem/1 var(--head); letter-spacing: -.02em; }
+.app p { color: var(--soft); font-size: 1rem; }
+.app p.note { font-size: .8125rem; color: var(--dim); }
+.app .viz { margin-top: auto; padding-top: 1rem; }
+.stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.stages div { padding: .75rem; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font-size: .8125rem; }
+.stages b { display: block; font-weight: 600; color: var(--ink); }
+.stages span { color: var(--dim); font-size: .75rem; }
+.stages div.on { border-color: var(--ink); }
+@media (max-width: 600px) { .stages { grid-template-columns: repeat(2, 1fr); } }
+.bars { display: flex; align-items: flex-end; gap: .5rem; height: 5.5rem; }
+.bars i { flex: 1; border-radius: 6px 6px 2px 2px; background: #3a3a40; transform-origin: bottom; }
+.bars i:last-child { background: var(--ok); }
+.in .bars i { animation: grow 1s var(--out) both; }
+.in .bars i:nth-child(2) { animation-delay: .08s; } .in .bars i:nth-child(3) { animation-delay: .16s; } .in .bars i:nth-child(4) { animation-delay: .24s; } .in .bars i:nth-child(5) { animation-delay: .32s; } .in .bars i:nth-child(6) { animation-delay: .4s; }
+@keyframes grow { from { transform: scaleY(0); } }
+.clip { display: flex; gap: 4px; height: 2.75rem; }
+.clip i { flex: 3; border-radius: 6px; background: #3a3a40; transition: flex .8s var(--out), opacity .6s; }
+.clip i.gap { flex: 1; background: repeating-linear-gradient(135deg, rgba(240,160,106,.5) 0 4px, transparent 4px 8px); }
+.in .clip i.gap { flex: .0001; opacity: 0; transition-delay: .5s; }
+.cut .note { margin-top: .5rem; }
+.app-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; align-items: center; }
+.app-wide > div { display: flex; flex-direction: column; gap: .75rem; }
+@media (max-width: 960px) { .app-wide { grid-template-columns: 1fr; gap: 1rem; } }
+.blades { display: grid; grid-template-columns: repeat(50, 1fr); gap: 3px; padding: 1rem; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); }
+.blades i { height: 1.75rem; border-radius: 2px; background: #26262b; transition: background-color .3s, box-shadow .3s; }
+.blades i.on { background: var(--ok); box-shadow: 0 0 6px rgba(143,211,168,.35); }
+@media (max-width: 600px) { .blades { grid-template-columns: repeat(25, 1fr); gap: 2px; padding: .75rem; } .blades i { height: 1.25rem; } }
+.app-head { display: flex; align-items: center; gap: .875rem; }
+.mark { width: 3.5rem; height: 3.5rem; flex: none; display: grid; place-items: center; border-radius: 14px; border: 1px solid #34343a; background: linear-gradient(160deg, #1d1d21, #0e0e10); color: var(--ink); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+.mark svg { width: 2.25rem; height: 2.25rem; }
+.day { display: grid; gap: .375rem; font-size: .8125rem; }
+.day div { display: grid; grid-template-columns: 3rem 1fr; gap: .625rem; align-items: center; }
+.day span { color: var(--dim); font-family: var(--mono); font-size: .75rem; }
+.day b { padding: .4rem .625rem; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); font-weight: 500; }
+.day b.free { border-style: dashed; border-color: rgba(143,211,168,.5); color: var(--ok); }
+
+/* AI */
+.ai { margin-top: 3rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+@media (max-width: 860px) { .ai { grid-template-columns: 1fr; gap: 1.75rem; } }
+.ai h3 { margin-bottom: .625rem; font: 700 1.25rem/1.2 var(--head); }
+.ai p { color: var(--soft); }
+.chips { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips span { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem .875rem; border-radius: 99px; border: 1px solid var(--line); font-size: .9375rem; }
+.chips svg { width: 1.125rem; height: 1.125rem; fill: currentColor; }
+
+/* Skills */
+.skills { margin-top: 3rem; border-top: 1px solid var(--line); }
+.skills div { display: grid; grid-template-columns: 16rem 1fr; gap: 2rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
+@media (max-width: 760px) { .skills div { grid-template-columns: 1fr; gap: .25rem; } }
+.skills dt { font-weight: 600; }
+.skills dd { color: var(--soft); }
+
+/* About */
+.about { margin-top: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+@media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
+.path { position: relative; display: grid; gap: 1.75rem; padding-left: 2rem; }
+.path::before { content: ""; position: absolute; left: .4375rem; top: .5rem; bottom: .5rem; width: 2px; background: var(--line); }
+.path li { position: relative; }
+.path li::before { content: ""; position: absolute; left: -2rem; top: .375rem; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--ok); background: var(--bg); }
+.path li:last-child::before { background: var(--ok); }
+.path b { display: block; font-weight: 600; }
+.path span { color: var(--soft); }
+.path .tag { display: block; margin-top: .125rem; }
+.certs { display: grid; gap: 1rem; }
+.cert { padding: 1.25rem 1.5rem; border-radius: 18px; border: 1px solid var(--line); background: var(--raise); }
+.cert b { display: block; font-weight: 600; }
+.cert span { color: var(--soft); font-size: .9375rem; }
+
+/* Contact */
+.contact { padding-block: 7rem 8rem; text-align: center; }
+.contact .h2 { font-size: clamp(2.75rem, 7vw, 5.5rem); }
+.mail { display: inline-block; margin-top: 1.5rem; font: 700 clamp(1.25rem, 3.4vw, 2.25rem)/1.2 var(--head); text-decoration: none; background: linear-gradient(var(--ok), var(--ok)) 0 100% / 0 2px no-repeat; transition: background-size .5s var(--out); overflow-wrap: anywhere; }
+.mail:hover { background-size: 100% 2px; }
+.contact .btns { margin-top: 2.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var(--dim); font-size: .875rem; }
+
+.pause { position: fixed; z-index: 40; right: 1.25rem; bottom: 1.25rem; width: 3.25rem; height: 3.25rem; display: grid; place-items: center; border-radius: 50%; border: 1px solid #3a3a40; background: rgba(22,22,25,.78); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--ink); cursor: pointer; transition: transform .2s var(--out); }
+.pause:active { transform: scale(.94); }
+.pause svg { width: 18px; height: 18px; fill: currentColor; }
+.sample-banner { position: fixed; z-index: 41; left: 1.25rem; bottom: 1.25rem; padding: .5rem .875rem; border-radius: 99px; background: rgba(240,160,106,.14); border: 1px solid rgba(240,160,106,.45); color: var(--flag); font: 500 .75rem var(--mono); }
+
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; } .reveal { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-copilot" viewBox="0 0 24 24"><g fill-rule="evenodd"><path d="M16.295 5.29l-0.242 0.986h-2.32c-1.721 0-3.22 1.197-3.638 2.902l-2.101 8.593H3.798c-2.44 0-4.229-2.342-3.637-4.761l2.106-8.612c0.557-2.274 2.556-3.87 4.85-3.87h5.54c2.44 0 4.23 2.343 3.638 4.761"></path><path d="M16.295 5.29l-0.242 0.986h-2.32c-1.721 0-3.22 1.197-3.638 2.902l-2.101 8.593H3.798c-2.44 0-4.229-2.342-3.637-4.761l2.106-8.612c0.557-2.274 2.556-3.87 4.85-3.87h5.54c2.44 0 4.23 2.343 3.638 4.761M7.752 18.758l0.242-0.986h2.321c1.72 0 3.22-1.197 3.637-2.903l2.102-8.593h4.196c2.439 0 4.228 2.343 3.637 4.762l-2.107 8.611c-0.556 2.274-2.555 3.87-4.85 3.87h-5.54c-2.44 0-4.229-2.342-3.638-4.761"></path><path d="M7.752 18.758l0.242-0.986h2.321c1.72 0 3.22-1.197 3.637-2.903l2.102-8.593h4.196c2.439 0 4.228 2.343 3.637 4.762l-2.107 8.611c-0.556 2.274-2.555 3.87-4.85 3.87h-5.54c-2.44 0-4.229-2.342-3.638-4.761"></path></g></symbol><symbol id="i-gemini" viewBox="0 0 24 24"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></symbol><symbol id="i-claude" viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></symbol>
+    <symbol id="i-openai" viewBox="0 0 24 24"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></symbol>
+    <symbol id="i-playwright" viewBox="0 0 128 128"><path d="m72.086 86.132-.594-.144c-13.125-3.844-15.15-14.311-15.15-14.311l18.182 5.082L84.15 39.77l-.116-.031c-11.807-3.162-19.64-8.692-22.744-11.292-4.4-3.685-6.335-6.246-8.24-2.372-1.682 3.417-3.836 8.977-5.92 16.762-4.516 16.857-7.892 52.429 20.027 59.914l.572.129zm-18.807-30.85s4.4-6.843 11.862-4.722c7.467 2.121 8.045 10.376 8.045 10.376zm-8.517 23.451L31.787 82.41s1.41-8.029 10.968-11.212l-7.347-27.573-.635.193c-9.111 2.457-16.476 1.805-19.55 1.273-4.357-.751-6.636-1.708-6.422 1.606.186 2.923.882 7.454 2.477 13.44 3.45 12.961 14.854 37.937 36.405 32.132l.635-.199-3.555-13.337ZM19.548 60.315l15.316-4.035s-.446 5.892-6.188 7.405c-5.743 1.512-9.128-3.371-9.128-3.371zm89.824-18.979c-3.981.698-13.532 1.567-25.336-1.596-11.807-3.162-19.64-8.692-22.744-11.292-4.4-3.685-6.335-6.246-8.24-2.372-1.684 3.417-3.837 8.977-5.921 16.762-4.516 16.857-7.892 52.429 20.027 59.914 27.912 7.479 42.772-25.017 47.289-41.875 2.084-7.783 2.998-13.676 3.25-17.476.287-4.305-2.67-3.055-8.324-2.064zM53.28 55.282s4.4-6.843 11.862-4.722c7.467 2.121 8.045 10.376 8.045 10.376zm18.215 30.706c-13.125-3.845-15.15-14.311-15.15-14.311l35.259 9.858c0-.002-7.117 8.25-20.109 4.453zm12.466-21.51s4.394-6.838 11.854-4.711c7.46 2.124 8.048 10.379 8.048 10.379zM51.732 83.935v-7.179l-19.945 5.656s1.474-8.563 11.876-11.514c3.155-.894 5.846-.888 8.069-.459V40.995h9.987c-1.087-3.36-2.139-5.947-3.023-7.744-1.461-2.975-2.96-1.003-6.361 1.842-2.396 2.001-8.45 6.271-17.561 8.726-9.111 2.457-16.476 1.805-19.55 1.273-4.357-.752-6.636-1.708-6.422 1.605.186 2.923.882 7.455 2.477 13.44 3.45 12.962 14.854 37.937 36.405 32.132 5.629-1.517 9.603-4.515 12.357-8.336h-8.309Zm-32.185-23.62 15.316-4.035s-.446 5.892-6.188 7.405c-5.743 1.512-9.128-3.371-9.128-3.371z"/></symbol>
+    <symbol id="i-selenium" viewBox="0 0 24 24"><path d="M23.174 3.468l-7.416 8.322a.228.228 0 0 1-.33 0l-3.786-3.9a.228.228 0 0 1 0-.282L12.872 6a.228.228 0 0 1 .366 0l2.106 2.346a.228.228 0 0 0 .342 0l5.94-8.094A.162.162 0 0 0 21.5 0H.716a.174.174 0 0 0-.174.174v23.652A.174.174 0 0 0 .716 24h22.566a.174.174 0 0 0 .174-.174V3.6a.162.162 0 0 0-.282-.132zM6.932 21.366a5.706 5.706 0 0 1-4.05-1.44.222.222 0 0 1 0-.288l.882-1.236a.222.222 0 0 1 .33-.036 4.338 4.338 0 0 0 2.964 1.158c1.158 0 1.722-.534 1.722-1.098 0-1.752-5.7-.552-5.7-4.278 0-1.65 1.428-3 3.756-3a5.568 5.568 0 0 1 3.708 1.242.222.222 0 0 1 0 .3l-.906 1.2a.222.222 0 0 1-.318.036 4.29 4.29 0 0 0-2.706-.936c-.906 0-1.41.402-1.41.996 0 1.572 5.688.522 5.688 4.2.006 1.812-1.284 3.18-3.96 3.18zm12.438-3.432a.192.192 0 0 1-.192.192h-5.202a.06.06 0 0 0-.06.066 1.986 1.986 0 0 0 2.106 1.638 3.264 3.264 0 0 0 1.8-.6.192.192 0 0 1 .276.042l.636.93a.198.198 0 0 1-.042.264 4.71 4.71 0 0 1-2.892.9 3.726 3.726 0 0 1-3.93-3.87 3.744 3.744 0 0 1 3.81-3.852c2.196 0 3.684 1.644 3.684 4.05zm-3.684-2.748a1.758 1.758 0 0 0-1.8 1.56.06.06 0 0 0 .06.066h3.492a.06.06 0 0 0 .06-.066 1.698 1.698 0 0 0-1.812-1.56Z"/></symbol>
+    <symbol id="i-python" viewBox="0 0 24 24"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></symbol>
+    <symbol id="i-prompt" viewBox="0 0 24 24"><path d="M4 3.5h16a1.5 1.5 0 0 1 1.5 1.5v11a1.5 1.5 0 0 1-1.5 1.5h-8.5L6.5 21.5v-4H4A1.5 1.5 0 0 1 2.5 16V5A1.5 1.5 0 0 1 4 3.5Z M8 10.6l2.8 2.8L16.2 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pytest" viewBox="0 0 24 24"><path d="M2.6152 0v.8867h3.8399V0zm5.0215 0v.8867h3.8418V0zm4.957 0v.8867h3.8418V0zm4.9356 0v.8867h3.8418V0zM2.4473 1.8945a.935.935 0 0 0-.9356.9356c0 .517.4185.9375.9356.9375h19.1054c.5171 0 .9356-.4204.9356-.9375a.935.935 0 0 0-.9356-.9356zm.168 2.8477V24H6.455V4.7422zm5.0214 0V20.543h3.8418V4.7422zm4.957 0V15.291h3.8497V4.7422zm4.9356 0v6.4941h3.8418V4.7422z"/></symbol>
+    <symbol id="i-postman" viewBox="0 0 24 24"><path d="M13.527.099C6.955-.744.942 3.9.099 10.473c-.843 6.572 3.8 12.584 10.373 13.428 6.573.843 12.587-3.801 13.428-10.374C24.744 6.955 20.101.943 13.527.099zm2.471 7.485a.855.855 0 0 0-.593.25l-4.453 4.453-.307-.307-.643-.643c4.389-4.376 5.18-4.418 5.996-3.753zm-4.863 4.861l4.44-4.44a.62.62 0 1 1 .847.903l-4.699 4.125-.588-.588zm.33.694l-1.1.238a.06.06 0 0 1-.067-.032.06.06 0 0 1 .01-.073l.645-.645.512.512zm-2.803-.459l1.172-1.172.879.878-1.979.426a.074.074 0 0 1-.085-.039.072.072 0 0 1 .013-.093zm-3.646 6.058a.076.076 0 0 1-.069-.083.077.077 0 0 1 .022-.046h.002l.946-.946 1.222 1.222-2.123-.147zm2.425-1.256a.228.228 0 0 0-.117.256l.203.865a.125.125 0 0 1-.211.117h-.003l-.934-.934-.294-.295 3.762-3.758 1.82-.393.874.874c-1.255 1.102-2.971 2.201-5.1 3.268zm5.279-3.428h-.002l-.839-.839 4.699-4.125a.952.952 0 0 0 .119-.127c-.148 1.345-2.029 3.245-3.977 5.091zm3.657-6.46l-.003-.002a1.822 1.822 0 0 1 2.459-2.684l-1.61 1.613a.119.119 0 0 0 0 .169l1.247 1.247a1.817 1.817 0 0 1-2.093-.343zm2.578 0a1.714 1.714 0 0 1-.271.218h-.001l-1.207-1.207 1.533-1.533c.661.72.637 1.832-.054 2.522zM18.855 6.05a.143.143 0 0 0-.053.157.416.416 0 0 1-.053.45.14.14 0 0 0 .023.197.141.141 0 0 0 .084.03.14.14 0 0 0 .106-.05.691.691 0 0 0 .087-.751.138.138 0 0 0-.194-.033z"/></symbol>
+    <symbol id="i-sql" viewBox="0 0 24 24"><path d="M3.5 5.5C3.5 3.6 7.3 2 12 2s8.500 1.600 8.500 3.500S16.700 9 12 9 3.500 7.400 3.500 5.500Zm0 0v13C3.500 20.400 7.300 22 12 22s8.500-1.600 8.500-3.500v-13M3.500 12c0 1.900 3.800 3.500 8.500 3.500s8.500-1.600 8.500-3.500" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  </svg>
+<div class="sample-banner">Mock-up · not live</div>
+
+<header class="top"><div class="wrap">
+  <strong>Engr. Mack John Dela Cruz, ECE</strong>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#ai">AI</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="mailto:mjdelacruz.work@gmail.com">Email me</a>
+</div></header>
+
+<main>
+<section class="hero" id="top"><div class="wrap">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="role">AI Test Engineer · QA Automation Engineer · Philippines</p>
+      <h1>I test every step between a build and a release.</h1>
+      <p>Manual QA, API testing and UI automation for web apps, AI voice agents and AI-powered CRMs. Two years across Accenture and Xerox.</p>
+      <ul class="creds"><li><i></i><b>Certified AI-Empowered SAFe 6 Practitioner</b><span>Scaled Agile</span></li><li><i></i><b>Licensed Electronics Engineer (ECE)</b><span>PRC</span></li></ul>
+    </div>
+    <div class="video" id="video">
+      <video playsinline preload="metadata" poster="../../assets/media/mack-john-portfolio-poster.jpg"><source src="../../assets/media/mack-john-portfolio.mp4" type="video/mp4"><track kind="captions" src="../../assets/media/mack-john-portfolio.en.vtt" srclang="en" label="English"></video>
+      <figure class="face"><img src="../../assets/mack-john-portrait.jpg" alt="Mack John Dela Cruz"><i class="scan" aria-hidden="true"></i></figure>
+      <button class="play" type="button"><i aria-hidden="true"></i>Play · 63 s</button>
+    </div>
+  </div>
+  <section class="gate" aria-label="How I test, gate by gate">
+    <header><span><b>How I test</b> · tap a gate</span><span id="gstate">0 / 5 passed</span></header>
+    <div class="track"><span class="fill"></span></div>
+    <div class="detail" aria-live="polite"></div>
+  </section>
+</div></section>
+
+<div class="band" aria-hidden="true"><div class="run"><span><svg><use href="#i-claude"/></svg>Claude</span><span><svg><use href="#i-openai"/></svg>ChatGPT</span><span><svg><use href="#i-playwright"/></svg>Playwright</span><span><svg><use href="#i-selenium"/></svg>Selenium</span><span><svg><use href="#i-python"/></svg>Python</span><span><svg><use href="#i-prompt"/></svg>Prompt testing</span><span><svg><use href="#i-pytest"/></svg>Pytest</span><span><svg><use href="#i-postman"/></svg>Postman</span><span><svg><use href="#i-sql"/></svg>SQL</span><span><svg><use href="#i-claude"/></svg>Claude</span><span><svg><use href="#i-openai"/></svg>ChatGPT</span><span><svg><use href="#i-playwright"/></svg>Playwright</span><span><svg><use href="#i-selenium"/></svg>Selenium</span><span><svg><use href="#i-python"/></svg>Python</span><span><svg><use href="#i-prompt"/></svg>Prompt testing</span><span><svg><use href="#i-pytest"/></svg>Pytest</span><span><svg><use href="#i-postman"/></svg>Postman</span><span><svg><use href="#i-sql"/></svg>SQL</span></div></div>
+
+<section class="sec" id="experience"><div class="wrap">
+  <h2 class="reveal">Where I test now.</h2>
+  <div class="jobs">
+    <article class="job reveal">
+      <div><h3>AI Test Engineer</h3><p class="who">Xerox Philippines (Lexmark)</p><span class="tag">May 2026 – present</span></div>
+      <ul class="bul">
+        <li><span>Designed and ran <b>100+ regression scenarios</b> for inbound and outbound AI voice agents: functional, negative, boundary and exploratory.</span></li>
+        <li><span>Test <b>AI-powered CRM</b> workflows and verify call outcomes across transcripts, API responses, dashboards and backend records.</span></li>
+        <li><span>Check voice-agent answers for <b>grounding, intent and policy compliance</b>, and verify transfers, callbacks and dispositions.</span></li>
+        <li><span>Automated <b>100+ conversation scenarios</b> with Python, Playwright and Pytest, and contribute to a React, Vite, FastAPI and PostgreSQL test framework.</span></li>
+        <li><span>Automate contact-enrollment <b>API tests in Postman</b>: HMAC authentication, invalid inputs, duplicate requests and idempotency.</span></li>
+      </ul>
+    </article>
+    <article class="job reveal">
+      <div><h3>Quality Engineering Analyst</h3><p class="who">Accenture</p><span class="tag">Aug 2024 – May 2026</span></div>
+      <ul class="bul">
+        <li><span>Ran <b>100 to 300+ test cases per sprint</b> across Salesforce UI, backend workflows and AI-driven features.</span></li>
+        <li><span>Designed <b>100+ scenarios and 150+ test cases</b> for an insurance application, contributing to zero critical production defect leakage.</span></li>
+        <li><span>Evaluated Gemini outputs for factual accuracy, documented discrepancies and retested fixes.</span></li>
+        <li><span>Verified backend data and Salesforce records with <b>SQL and SOQL</b>.</span></li>
+      </ul>
+    </article>
+  </div>
+</div></section>
+
+<section class="sec" id="work"><div class="wrap">
+  <h2 class="reveal">Selected work.</h2>
+  <article class="feature reveal">
+    <div>
+      <span class="tag">Test automation · AI-assisted</span>
+      <h3 style="margin-top:.5rem">AI-Assisted Playwright Testing</h3>
+      <p>47 end-to-end tests on Chromium, Firefox, WebKit and mobile, including checkout totals, accessibility and visual checks. When a test fails, Claude explains why and suggests a fix. It also reviews screens and repairs broken selectors.</p>
+      <div class="links"><a class="ext" href="https://github.com/engrmjdc/playwright-ecommerce-testing">View the repository</a><span class="note">Run on the right is an illustration.</span></div>
+    </div>
+    <div class="console" aria-hidden="true">
+      <div class="row"><span>pytest · 47 tests</span><span class="ok"><span id="count">0</span> / 47 passed</span></div>
+      <div class="bar"><i id="pbar"></i></div>
+      <div class="log" id="log"></div>
+    </div>
+  </article>
+
+  <div class="subhead reveal"><h3>QA tools I've built</h3><span class="tag">From my work</span></div>
+  <div class="tools">
+    <div class="tool reveal"><h4>AI-Assisted Test Results Validator</h4><p>A Microsoft Copilot workflow for evidence checks, human review, overrides and revalidation.</p><span class="pill hot">ITC Evolve Showcase of Innovation</span></div>
+    <div class="tool reveal"><h4>Python Test Evidence Recorder</h4><p>Captures and annotates screenshots, and packages test cases, transcripts and tags into structured PDFs.</p><span class="pill">Python</span></div>
+    <div class="tool reveal"><h4>AI Adversarial Testing</h4><p>Prompt injection, instruction manipulation and guardrail testing in authorized internal testing, with findings and regression recommendations.</p><span class="pill">AI security hackathon</span></div>
+  </div>
+
+  <div class="subhead reveal"><h3>Automation</h3></div>
+  <article class="flow reveal">
+    <div><h4>Affiliate Content Automation</h4><p>Product rows in a sheet become drafts. A person reviews every one.</p><p style="margin-top:1rem"><a class="ext" href="https://github.com/engrmjdc/affiliate-content-automation-n8n">View the repository</a></p></div>
+    <div class="steps" aria-label="Sheet, then draft with Gemini, then a person reviews"><span>Sheet row</span><span class="arr">→</span><span>Draft with Gemini</span><span class="arr">→</span><span class="you">Person reviews</span></div>
+  </article>
+
+  <div class="subhead reveal"><h3>Apps I build</h3><span class="tag">Built with Claude and ChatGPT</span></div>
+  <div class="apps">
+    <article class="app reveal">
+      <div class="app-head"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7v18M24 7v18" stroke="currentColor" stroke-width="2"/><path d="M14 12.5v7l5.5-3.5z" fill="#8fd3a8"/></svg></span><h4>MacCreatives</h4></div>
+      <p>A studio I run with AI. It turns a script into a finished short documentary on my own computer. Claude leads the engineering, and ChatGPT sets strategy and creative direction.</p>
+      <span class="tag">Python · Whisper · Remotion · TypeScript</span>
+      <div class="viz stages" id="stages"><div class="on"><b>Script</b><span>The written story</span></div><div><b>Voice</b><span>Local text to speech</span></div><div><b>Captions</b><span>Whisper timing</span></div><div><b>Video</b><span>Remotion render</span></div></div>
+    </article>
+    <article class="app reveal">
+      <div class="app-head"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="3" y="12" width="10" height="8" rx="2" fill="currentColor"/><rect x="19" y="12" width="10" height="8" rx="2" fill="currentColor"/><path d="M14.5 25 17.5 7" stroke="#8fd3a8" stroke-width="2.4" stroke-linecap="round"/></svg></span><h4>Cutlab</h4></div>
+      <p>A desktop video editor I'm building. Drop in a raw talking-head video and it cuts the silences and filler words, adds captions, and exports a 9:16 edit. Phase 1 works from import to export on real footage.</p>
+      <span class="tag">Electron · React · TypeScript · Remotion · faster-whisper · private</span>
+      <div class="viz cut" aria-hidden="true"><div class="clip"><i></i><i class="gap"></i><i></i><i class="gap"></i><i></i></div><p class="note">Tested with Vitest, Pytest and Playwright. Timeline is an illustration.</p></div>
+    </article>
+    <article class="app reveal">
+      <div class="app-head"><span class="mark" aria-hidden="true"><svg viewBox="0 0 40 40"><defs><clipPath id="stsh-cut"><rect width="40" height="17"/></clipPath></defs><g clip-path="url(#stsh-cut)"><circle cx="20" cy="13.2" r="6.3" fill="#8fd3a8"/><circle cx="20" cy="13.2" r="3.7" fill="none" stroke="#0e0e10" stroke-width="1.2"/></g><path d="M14 17H11a4.5 4.5 0 0 0-4.5 4.5v7A4.5 4.5 0 0 0 11 33h18a4.5 4.5 0 0 0 4.5-4.5v-7A4.5 4.5 0 0 0 29 17h-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M12 25h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".3"/></svg></span><h4>STSH</h4></div>
+      <p>A personal budget app that replaced my spreadsheet. It works on my phone and computer, and keeps working offline.</p>
+      <span class="tag">Next.js · TypeScript · Supabase · private</span>
+      <div class="viz"><div class="bars" aria-hidden="true"><i style="height:55%"></i><i style="height:72%"></i><i style="height:40%"></i><i style="height:84%"></i><i style="height:62%"></i><i style="height:48%"></i></div><p class="note" style="margin-top:.5rem">Chart is an illustration.</p></div>
+    </article>
+    <article class="app reveal">
+      <div class="app-head"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 20a7 7 0 0 1 14 0" fill="#8fd3a8"/><path d="M4 20h24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M8 24.5h16M12 28h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg></span><h4>HRZN</h4></div>
+      <p>My personal planner. A calendar, tasks, and a Today view that finds free time and suggests when to do each task.</p>
+      <span class="tag">React · Rust · PostgreSQL · Supabase · private</span>
+      <div class="viz day" aria-hidden="true"><div><span>09:00</span><b>Regression run</b></div><div><span>11:30</span><b class="free">Free · 45 min</b></div><div><span>13:00</span><b>Write test cases</b></div><p class="note">Schedule is an illustration.</p></div>
+    </article>
+    <article class="app app-wide reveal">
+      <div>
+        <div class="app-head"><span class="mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M2 11.5h3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="5" y="8.3" width="9.6" height="6.4" rx="3.2" fill="currentColor"/><path d="M7.7 8.3v6.4" stroke="#8fd3a8" stroke-width="1.3"/><path d="M9.8 8.3v6.4" stroke="#0e0e10" stroke-width="1.3"/><path d="M11.9 8.3v6.4" stroke="#8fd3a8" stroke-width="1.3"/><path d="M14.4 11.5h3.4L10.6 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 19.5v6.3a6.3 6.3 0 0 0 12.6 0v-6.3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M22.6 18.6c0-5 2.9-8.6 6.7-8.6s6.7 3.6 6.7 8.6z" fill="#8fd3a8"/><path d="M29.3 10.2v8.4" stroke="#0e0e10" stroke-width="1.5"/><path d="M25.6 12.6c.6-.9 1.4-1.5 2.2-1.8" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".55"/><path d="M20.6 18.4h17.4a1.4 1.4 0 0 1 0 2.8H20.6a1.4 1.4 0 0 1 0-2.8z" fill="#8fd3a8"/></svg></span><h4>Project 70</h4></div>
+        <p>A study app I'm designing for Filipino electronics engineering board exam reviewees, from one ECE to the next. Each subject is a bar of 100 light blades on a circuit board, so progress is something you can see.</p>
+        <span class="tag">In design · mock-ups</span>
+      </div>
+      <div class="viz" aria-hidden="true"><div class="blades" id="blades"></div><p class="note">Illustration with sample progress.</p></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="sec" id="ai"><div class="wrap">
+  <h2 class="reveal">I work with AI from both sides.</h2>
+  <div class="ai">
+    <div class="reveal"><h3>At work</h3><p>I test conversational AI, voice agents and an AI-powered CRM. I read transcripts, flag answers the agent cannot support, and check that its guardrails hold.</p></div>
+    <div class="reveal"><h3>On my own projects</h3><p>I build with Claude, ChatGPT and Microsoft Copilot. Claude helps me engineer, ChatGPT helps me plan and direct, and Copilot powers my test results validator.</p></div>
+    <div class="reveal"><h3>Why it helps</h3><p>Because I build with these tools and test them, I know what to ask, how to check the answer, and where they tend to slip.</p></div>
+  </div>
+  <div class="chips reveal"><span><svg><use href="#i-claude"/></svg>Claude</span><span><svg><use href="#i-openai"/></svg>ChatGPT</span><span><svg><use href="#i-copilot"/></svg>Microsoft Copilot</span><span><svg><use href="#i-gemini"/></svg>Google Gemini</span></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2 class="reveal">What I work with.</h2>
+  <dl class="skills">
+    <div class="reveal"><dt>Manual QA</dt><dd>Regression, functional, negative, boundary and exploratory testing, test design, defect verification</dd></div>
+    <div class="reveal"><dt>Test automation</dt><dd>Python, Playwright, Pytest, Selenium WebDriver</dd></div>
+    <div class="reveal"><dt>API and data</dt><dd>REST APIs, Postman, Postman CLI, JSON schema validation, SQL, PostgreSQL, SOQL</dd></div>
+    <div class="reveal"><dt>AI evaluation</dt><dd>Voice agents, transcript analysis, intent classification, hallucination detection, guardrails</dd></div>
+    <div class="reveal"><dt>Delivery and tracking</dt><dd>Azure DevOps, CI/CD, Git, ServiceNow, Google Taskflow, Google Buganizer, HP ALM</dd></div>
+  </dl>
+</div></section>
+
+<section class="sec" id="about"><div class="wrap">
+  <h2 class="reveal">From circuits to AI.</h2>
+  <p class="lede reveal">Electronics taught me to ask what happens when the signal is not clean. Software quality taught me to prove it. Now I ask the same of AI.</p>
+  <div class="about">
+    <ol class="path reveal" style="list-style:none;margin:0">
+      <li><b>BS Electronics Engineering</b><span>Bataan Peninsula State University</span><span class="tag">2019 – 2023</span></li>
+      <li><b>Licensed Electronics Engineer</b><span>Where I learned to test things that have to work.</span><span class="tag">PRC · 2024</span></li>
+      <li><b>Quality Engineering Analyst, Accenture</b><span>Software quality and regression testing.</span><span class="tag">Aug 2024 – May 2026</span></li>
+      <li><b>AI Test Engineer, Xerox Philippines</b><span>Testing AI voice agents, AI-powered CRMs and APIs.</span><span class="tag">May 2026 – present</span></li>
+    </ol>
+    <div class="certs reveal">
+      <div class="cert"><b>Certified AI-Empowered SAFe 6 Practitioner</b><span>Scaled Agile · valid through Oct 19, 2027</span></div>
+      <div class="cert"><b>Licensed Electronics Engineer (ECE)</b><span>Professional Regulation Commission · Jun 2024 – Jun 2027</span></div>
+      <div class="cert"><b>Training</b><span>AI Prompting for Automation Level III (Lexmark / TESDA) · Automation Testing ASE Bootcamp, and Agentic AI and Generative AI Training (Accenture)</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <h2 class="h2 reveal">Want to talk?</h2>
+  <a class="mail reveal" href="mailto:mjdelacruz.work@gmail.com">mjdelacruz.work@gmail.com</a>
+  <div class="btns reveal"><a class="btn ext" href="https://www.linkedin.com/in/mackjohn-delacruz/">LinkedIn</a><a class="btn ext" href="https://github.com/engrmjdc">GitHub</a><a class="btn" href="../../assets/mack-john-dela-cruz-resume.pdf">Download résumé</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">Engr. Mack John Dela Cruz, ECE · Philippines</div></footer>
+<button class="pause" type="button" aria-label="Pause motion" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+
+// Sticky header hairline
+addEventListener('scroll', () => $('.top').classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+// Video
+const box = $('#video'), vid = box.querySelector('video');
+box.querySelector('.play').addEventListener('click', () => { vid.controls = true; vid.play(); vid.focus(); });
+vid.addEventListener('play', () => box.classList.add('playing'));
+vid.addEventListener('ended', () => box.classList.remove('playing'));
+
+// Release gate: every line is from the resume or the current site.
+const GATES = [
+  { n: 'Manual QA', h: 'Manual and regression testing', w: 'Xerox · Accenture', l: ['<b>100+ regression scenarios</b> for inbound and outbound AI voice agents: functional, negative, boundary and exploratory.', '<b>150+ test cases</b> and 100+ scenarios designed for an insurance application.', '<b>100 to 300+ test cases</b> run per sprint across Salesforce UI and backend workflows.'] },
+  { n: 'API', h: 'API testing', w: 'Xerox', l: ['Contact-enrollment API tests in <b>Postman</b>, with reusable environments and CLI reports.', 'Covers <b>HMAC authentication</b>, invalid inputs, sequence references, duplicate requests and idempotency.'] },
+  { n: 'UI automation', h: 'UI automation', w: 'Xerox · personal repo', l: ['<b>100+ conversation scenarios</b> automated with Python, Playwright and Pytest.', '<b>47 end-to-end tests</b> across Chromium, Firefox, WebKit and mobile in my AI-assisted Playwright framework.', 'Selenium WebDriver for browser automation.'] },
+  { n: 'AI evaluation', h: 'AI evaluation', w: 'Xerox · Accenture', l: ['Voice-agent answers checked for <b>grounding, intent and policy compliance</b>; transfers, callbacks and dispositions verified.', 'Gemini outputs evaluated for factual accuracy, with fixes retested.', 'Prompt injection and guardrail testing during an AI security hackathon.'] },
+  { n: 'Release', h: 'Release', w: 'Accenture', l: ['Contributed to <b>zero critical production defect leakage</b> on an insurance application.', 'Backend data verified with SQL and SOQL before sign-off.'] },
+];
+const track = $('.track'), fill = $('.fill'), det = $('.detail'), gst = $('#gstate');
+track.insertAdjacentHTML('beforeend', GATES.map((g, i) => `<button class="node" type="button"><i></i><span>${g.n}</span></button>`).join(''));
+const nodes = [...track.querySelectorAll('.node')];
+let auto = true;
+const show = i => { nodes.forEach((n, j) => n.classList.toggle('sel', j === i)); const g = GATES[i]; det.innerHTML = `<div><h3>${g.h}</h3><span class="tag">${g.w}</span></div><ul>${g.l.map(x => `<li><span>${x}</span></li>`).join('')}</ul>`; };
+const passTo = i => { nodes.forEach((n, j) => n.classList.toggle('pass', j <= i)); fill.style.width = (nodes[i].getBoundingClientRect().left - nodes[0].getBoundingClientRect().left) + 'px'; gst.textContent = `${i + 1} / 5 passed`; };
+nodes.forEach((n, i) => n.addEventListener('click', () => { auto = false; show(i); }));
+show(0);
+if (reduce) { passTo(4); } else GATES.forEach((_, i) => setTimeout(() => { passTo(i); if (auto) show(i); }, 900 + i * 650));
+addEventListener('resize', () => { const k = nodes.filter(n => n.classList.contains('pass')).length - 1; if (k >= 0) passTo(k); });
+
+// Test run (sample of the 47 test names, from the current site)
+const NAMES = ["log in with valid credentials", "block a locked-out user", "list the full catalog with prices", "sort products by price, high to low", "show the right detail for each product", "add several products to the cart", "keep the cart after a reload", "check item total, 8% tax and total", "place an order", "require a postal code at checkout", "protect pages after logout", "scan the cart page for accessibility", "match the checkout screen to its baseline", "Claude reviews the checkout screen"], AREAS = ["login", "login", "products", "products", "products", "cart", "cart", "checkout", "checkout", "checkout", "session", "a11y", "visual", "AI"], TOTAL = 47;
+const log = $('#log'), count = $('#count'), pbar = $('#pbar');
+let n = 0, paused = false;
+const step = () => {
+  const done = n % (NAMES.length + 4), k = Math.min(done, NAMES.length);
+  count.textContent = Math.round(k / NAMES.length * TOTAL); pbar.style.width = Math.round(k / NAMES.length * 100) + '%';
+  log.innerHTML = NAMES.slice(0, k).map((t, i) => `<div><span><b>✓</b> ${t}</span><em>${AREAS[i]}</em></div>`).slice(-5).join('');
+  $('#stages').querySelectorAll('div').forEach((d, i) => d.classList.toggle('on', i === n % 4));
+};
+if (reduce) { n = NAMES.length; step(); } else { step(); setInterval(() => { if (!paused) { n++; step(); } }, 900); }
+
+// Project 70 blades (illustration)
+const bl = $('#blades'); bl.innerHTML = '<i></i>'.repeat(100);
+const blades = [...bl.children], LIT = 62;
+const lightUp = () => blades.forEach((b, i) => setTimeout(() => b.classList.toggle('on', i < LIT), reduce ? 0 : i * 18));
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { lightUp(); o.disconnect(); } })).observe(bl);
+
+// Reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Pause motion
+const pb = $('.pause');
+pb.addEventListener('click', () => { paused = !paused; document.body.classList.toggle('paused', paused); pb.setAttribute('aria-pressed', paused); pb.setAttribute('aria-label', paused ? 'Play motion' : 'Pause motion'); pb.innerHTML = paused ? '<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>'; });
+</script>
+</body>
+</html>
