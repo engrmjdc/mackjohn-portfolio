@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mock-up: The Release Gate</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap"><link rel="stylesheet" href="base.css">
+<style>
+:root{--body:Onest,system-ui,sans-serif;--head:"Bricolage Grotesque",Onest,sans-serif}
+html{scroll-padding-top:9rem}
+.w{width:min(100% - 2.5rem,78rem);margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:var(--bg)}header .w{display:flex;align-items:center;gap:.5rem;min-height:4.25rem}header b{margin-right:auto;line-height:1.25}
+h1,h2{font-family:var(--head);font-weight:800;letter-spacing:-.04em;line-height:.98;text-wrap:balance}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:3rem;align-items:center;min-height:calc(100vh - 14rem);padding-block:2rem}
+.hero h1{font-size:clamp(2.75rem,5.4vw,4.75rem)}.hero p{color:var(--soft);font-size:1.125rem;max-width:42ch;margin:1.25rem 0 1.5rem}
+.cr{margin-top:1.5rem;display:grid;gap:.375rem;font-size:.9375rem}.cr li{display:flex;gap:.625rem;align-items:center}.cr li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.built{margin-top:1.25rem;color:var(--soft);max-width:48ch}.built b{color:var(--ink)}
+.sk{margin-top:3rem}.sk summary{display:flex;align-items:center;justify-content:space-between;min-height:3.5rem;border-block:1px solid var(--line);font-weight:600;font-size:1.125rem}.sk summary::after{content:"+";font-size:1.5rem;font-weight:400;transition:transform .2s var(--out)}.sk[open] summary::after{transform:rotate(45deg)}.sk div{display:grid;grid-template-columns:11rem 1fr;gap:.125rem 2rem;padding:.875rem 0;border-bottom:1px solid var(--line)}.sk dt{font-weight:600}.sk dd{color:var(--soft)}
+.stage{position:relative}.stage button{display:block;width:100%;padding:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);position:relative}
+.stage .pl{position:absolute;left:1rem;bottom:1rem;background:var(--ink);color:var(--bg);font-weight:600;border-radius:99px;padding:.625rem 1.125rem}
+.stage>img{position:absolute;right:1.25rem;top:-1.5rem;width:27%;aspect-ratio:1;object-fit:cover;object-position:50% 10%;border-radius:16px;border:4px solid var(--bg);pointer-events:none}
+.rail{position:sticky;top:4.25rem;z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+.rail .w{position:relative;display:grid;grid-template-columns:repeat(5,1fr);padding-block:.75rem .5rem}
+.rail .w::before,.rail .w::after{content:"";position:absolute;height:2px;top:1.6875rem;left:10%;width:80%;background:var(--line)}.rail .w::after{background:var(--ok);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.rail button{display:grid;justify-items:center;gap:.375rem;min-height:3.75rem;padding:.375rem 0;color:var(--soft);font-size:.9375rem;position:relative;z-index:1;text-align:center}
+.rail i{width:1.25rem;height:1.25rem;border-radius:50%;background:var(--bg);border:2px solid #55555e;transition:background-color .2s,border-color .2s}.rail .ok i{background:var(--ok);border-color:var(--ok)}.rail [aria-current]{color:var(--ink);font-weight:600}
+.tok{position:absolute;z-index:3;left:10%;width:80%;top:1.6875rem;pointer-events:none}.tok span{position:absolute;left:calc(var(--p,0)*100%);transform:translate(-50%,-50%);background:var(--ink);color:var(--bg);font-size:.875rem;font-weight:700;border-radius:8px;padding:.25rem .625rem;white-space:nowrap}
+.g{min-height:calc(100vh - 9rem);display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding-block:3rem}
+.g h2{font-size:clamp(2.5rem,5vw,4.25rem)}.g .t{font-size:1.125rem;color:var(--soft);margin-top:1.25rem;max-width:44ch}.g .at{color:var(--ok);font-weight:600;margin-top:1.25rem}
+.pass{margin-top:1.75rem}.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.ticks li{display:flex;gap:1rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line);font-size:1.1875rem}.ticks li::before{content:"";width:1.375rem;height:1.375rem;border-radius:50%;flex:none;border:2px solid #55555e;transition:background-color .25s,border-color .25s;transition-delay:calc(var(--i)*90ms)}.seen .ticks li::before{background:var(--ok);border-color:var(--ok)}
+.big{font:800 clamp(6rem,15vw,12rem)/.8 var(--head);letter-spacing:-.06em}.big+p{color:var(--soft);font-size:1.125rem;margin-top:1.25rem;max-width:34ch}
+.ask{display:grid;gap:.75rem}.ask p{background:var(--raise);border-radius:18px;padding:1.125rem 1.25rem;font-size:1.1875rem}.ask p:nth-child(even){margin-left:2.5rem}
+.rest{padding-top:3rem}.rest h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:1.25rem}
+.apps{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem}.apps button{min-height:4.5rem;border-radius:14px;background:var(--raise);font:800 1.375rem var(--head);text-align:center;padding:0 .5rem;transition:background-color .2s,color .2s}.apps [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.det{padding:1.5rem 0 0;min-height:7.5rem;max-width:60ch}.det b{font-size:1.25rem}.det p{color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4rem}.two h3{font-size:1.125rem}.two li{padding:1rem 0;border-top:1px solid var(--line);color:var(--soft)}.two li b{color:var(--ink);display:block}
+footer{text-align:center;padding:5rem 0 3rem}footer h2{font-size:clamp(2.75rem,7vw,5.5rem);margin-bottom:1.75rem}footer .link{margin:0 .75rem}
+@media(max-width:860px){.hero,.g,.two{grid-template-columns:1fr;gap:1.75rem}.hero{min-height:0;padding-top:1rem;gap:2.75rem}.g{min-height:0;padding-block:2.5rem;border-bottom:1px solid var(--line)}.g h2{font-size:2.375rem}.rail button{font-size:.875rem}.apps{grid-template-columns:repeat(3,1fr)}.apps button{min-height:3.5rem;font-size:1.0625rem}.sk div{grid-template-columns:1fr}.cr{margin-top:1.25rem}.pass{margin-top:1rem}.ticks li,.ask p{font-size:1.0625rem;padding-block:.75rem}.big{font-size:6.5rem}.two{gap:2.5rem}header b{font-size:.9375rem}.hero p{margin:1rem 0 1.25rem}}
+</style></head><body>
+<header><div class="w"><b>Engr. Mack John Dela Cruz, ECE</b><button class="icon" data-motion></button><a class="btn" href="mailto:mjdelacruz.work@gmail.com">Email me</a></div></header>
+<section class="hero w"><div><h1>I test every step between a build and a release.</h1><p>AI Test Engineer and QA Automation Engineer in the Philippines. Manual QA, API testing and UI automation for web apps, AI voice agents and AI-powered CRMs.</p><button class="btn solid" data-cv type="button">Download résumé</button><ul class="cr"><li>Certified AI-Empowered SAFe 6 Practitioner</li><li>Licensed Electronics Engineer (ECE)</li></ul></div>
+<div class="stage"><button data-film type="button" aria-label="Play the 49-second film"><img src="../../assets/media/mack-john-portfolio-poster.jpg" alt=""><span class="pl">Play, 49 s</span></button><img src="../../assets/mack-john-portrait.jpg" alt="Mack John Dela Cruz"></div></section>
+<div><nav class="rail" aria-label="Release gates"><div class="w" id="rail"><div class="tok" aria-hidden="true"><span>Build 2.4</span></div></div></nav>
+<main id="gates"></main></div>
+<section class="rest w"><h2>What I build</h2><p class="built" style="margin:0 0 1.25rem">With Claude and ChatGPT. Claude helps me engineer; ChatGPT helps me plan.</p><div class="apps" id="apps"></div><div class="det" id="det" aria-live="polite"></div></section>
+<details class="sk w"><summary>Skills and tools</summary><dl id="sk"></dl></details>
+<div data-strip style="margin-top:2.5rem"></div>
+<section class="rest w two"><div><h2>Experience</h2><ul id="jobs"></ul></div><div><h2>Credentials</h2><ul id="creds"></ul></div></section>
+<footer class="w"><h2>Want to talk?</h2><button class="btn solid" data-cv type="button">Download résumé</button><br><a class="link" href="https://www.linkedin.com/in/mackjohn-delacruz/">LinkedIn</a><a class="link" href="https://github.com/engrmjdc">GitHub</a><p style="color:var(--dim);font-size:.875rem;margin-top:1rem">Build 2.4 is an example used to show the steps.</p></footer>
+<script src="sprite.js"></script><script src="base.js"></script><script>
+const ticks=a=>`<ul class="ticks">${a.map((x,i)=>`<li style="--i:${i}">${x}</li>`).join('')}</ul>`;
+const G=[
+['Manual','First, I try to break it by hand.','Regression scenarios for inbound and outbound AI voice agents. Before that, 100 to 300+ test cases per sprint across Salesforce UI and backend workflows.','Xerox and Accenture','<div><p class="big">100+</p><p>regression scenarios: functional, negative, boundary and exploratory</p></div>','<b>Built for this:</b> a Python Test Evidence Recorder that captures screenshots and packages them into structured PDFs.'],
+['API','Then I check what the screen can’t show.','Contact-enrollment API tests in Postman, with reusable environments and command-line reports.','Xerox',ticks(['HMAC authentication','Invalid inputs','Sequence references','Duplicate requests','Idempotency'])],
+['UI','I automate what should never break twice.','47 end-to-end tests for a demo shop. In the saved run from December 21, 2026, 45 passed on Chromium and 2 live Claude checks were skipped.','Public code','<figure class="shot"><img src="img/inventory.png" alt="Demo shop product list, a real baseline screenshot from the test suite"></figure>'],
+['AI','I ask AI the questions users will.','I read voice-agent transcripts, flag answers the agent can’t support, and check that its guardrails hold. I also tested prompt injection in an AI security hackathon.','Xerox','<div class="ask"><p>Is the answer grounded in a source?</p><p>Did it understand what the caller wanted?</p><p>Did it follow the policy?</p><p>Can a prompt talk it out of the rules?</p></div>','<b>Built for this:</b> an AI-Assisted Test Results Validator in Microsoft Copilot, with a person making the final call. It was part of the ITC Evolve Showcase of Innovation.'],
+['Release','Only then does it ship.','I contributed to zero critical production defect leakage on an insurance application.','Accenture',ticks(['100+ scenarios designed','150+ test cases designed','Backend data checked with SQL and SOQL'])]];
+D.apps.push(['n8n','Affiliate content automation','Product rows in a sheet become drafts with Gemini. A person reviews every one.','<a class="link" href="https://github.com/engrmjdc/affiliate-content-automation-n8n">View the repository</a>']);
+fill('#sk',D.skills.map(s=>`<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join(''));if(innerWidth>860)$('.sk').open=true;
+$('#rail').insertAdjacentHTML('beforeend',G.map((g,i)=>`<button type="button" data-i="${i}"><i></i>${g[0]}</button>`).join(''));
+fill('#gates',G.map((g,i)=>`<section class="g w" id="g${i}"><div><h2>${g[1]}</h2><p class="t">${g[2]}</p><p class="at">${g[3]}</p>${g[5]?`<p class="built">${g[5]}</p>`:''}<p class="pass">${i==2?`<a class="btn solid" href="../key/study.html">Read the case study</a> `:''}${i<4?`<button class="btn" type="button" data-i="${i+1}">Pass to ${G[i+1][0]}</button>`:''}</p></div>${g[4]}</section>`).join(''));
+const S=$$('.g'),B=$$('#rail button'),rail=$('.rail');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)S[b.dataset.i].scrollIntoView({behavior:calm?'auto':'smooth'})});
+const tick=()=>{const y=innerHeight*.55;let p=0;S.forEach((s,i)=>{const r=s.getBoundingClientRect(),c=r.top+r.height/2;if(c<=y)p=i;const n=S[i+1];if(n&&c<=y){const d=n.getBoundingClientRect(),e=d.top+d.height/2;p=i+Math.min(1,(y-c)/(e-c))}});
+const k=Math.round(p);rail.style.setProperty('--p',(calm?k:p)/4);B.forEach((b,i)=>{b.classList.toggle('ok',i<k||(k==4&&p>3.95));i==k?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});S.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.6)s.classList.add('seen')})};
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+fill('#apps',D.apps.map((a,i)=>`<button type="button" aria-pressed="${!i}">${a[0]}</button>`).join(''));
+const app=i=>{const a=D.apps[i];$$('#apps button').forEach((b,j)=>b.setAttribute('aria-pressed',i==j));fill('#det',`<b>${a[1]}</b><p>${a[2]}</p><p>${a[3]}</p>`)};$$('#apps button').forEach((b,i)=>b.onclick=()=>app(i));app(0);
+if(new URLSearchParams(location.search).get('film')=='missing'){$('video',film).src='missing.mp4';film.showModal();$('video',film).load()}
+fill('#jobs',D.jobs.map(j=>`<li><b>${j[0]}, ${j[1]}</b>${j[2]}</li>`).join(''));fill('#creds',D.creds.map(j=>`<li><b>${j[0]}</b>${j[1]}</li>`).join(''));
+</script></body></html>

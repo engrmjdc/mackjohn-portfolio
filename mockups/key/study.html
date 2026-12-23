@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mock-up: Playwright case study</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap"><link rel="stylesheet" href="../main/base.css">
+<style>
+:root{--body:Onest,system-ui,sans-serif;--head:"Bricolage Grotesque",Onest,sans-serif}
+html{scroll-padding-top:5rem}
+.w{width:min(100% - 2.5rem,78rem);margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}header .w{display:flex;align-items:center;gap:1rem;min-height:4.25rem}header .link{margin-right:auto;font-weight:600}
+h1,h2{font-family:var(--head);font-weight:800;letter-spacing:-.04em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(2.75rem,6.4vw,5.5rem);max-width:13ch}h2{font-size:clamp(2.125rem,4.4vw,3.5rem)}h3{font-size:1.1875rem;line-height:1.3}
+p{color:var(--soft)}.lead{font-size:1.125rem;max-width:54ch;margin-top:1.25rem}
+.top{padding-block:3.5rem 2.5rem}
+.res{display:grid;grid-template-columns:auto 1fr;gap:1.5rem 3rem;align-items:center;padding-block:2rem;border-block:1px solid var(--line)}
+.res strong{font:800 clamp(3.5rem,7vw,5.5rem)/.9 var(--head);letter-spacing:-.05em}.res strong+p{margin-top:.5rem}
+.run{touch-action:pan-y;display:flex;gap:3px;height:3.25rem}.run i{flex:1;border-radius:3px;background:var(--ok);opacity:.62;transition:opacity .15s}.run .sk{background:repeating-linear-gradient(135deg,var(--flag) 0 3px,transparent 3px 7px)}.run .on{opacity:1}
+.areas{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-top:.75rem}.areas button{min-height:2.75rem;color:var(--soft)}.areas [aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:2px}
+section{padding-top:5rem}
+.find{display:grid;grid-template-columns:1.05fr 1fr;gap:3.5rem;align-items:center;margin-top:2rem}
+.shot{position:relative;overflow:hidden;border-radius:16px;aspect-ratio:4/3;background:#fff}.shot img{position:absolute;width:210%;max-width:none;left:-55%;top:0}.shot i{position:absolute;left:37.6%;top:2.2%;width:25%;height:9.4%;border:3px solid #c2410c;border-radius:6px;box-shadow:0 0 0 100vmax rgba(11,11,13,.45)}
+figcaption{font-size:.9375rem;color:var(--dim);margin-top:.75rem}
+.three li{padding:1.25rem 0;border-top:1px solid var(--line)}.three li:first-child{border:0;padding-top:0}.three p{margin-top:.25rem}
+.help{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:2rem}.help p{margin-top:.375rem}
+.rules{display:grid;grid-template-columns:1fr 2fr;gap:1rem 2.5rem;margin-top:2.5rem;background:var(--raise);border-radius:16px;padding:1.75rem}.rules li{color:var(--soft);padding:.625rem 0;border-top:1px solid var(--line)}.rules li:first-child{border:0;padding-top:0}
+.end{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;margin-top:1.75rem}
+@media(max-width:860px){.top{padding-block:2rem}.rules{padding:1.25rem}.res,.find,.help,.rules{grid-template-columns:1fr;gap:1.5rem}.run{gap:2px}section{padding-top:3.5rem}}
+</style></head><body>
+<header><div class="w"><a class="link" style="text-decoration:none" href="../main/gate.html">Engr. Mack John Dela Cruz, ECE</a><a class="btn" href="mailto:mjdelacruz.work@gmail.com">Email me</a></div></header>
+<main>
+<div class="top w"><a class="link" style="margin-bottom:1rem" href="../main/gate.html#g2">Back to the UI gate</a><h1>Testing a shop from login to checkout.</h1><p class="lead">My public Playwright project. It checks the parts of an online shop that cost money when they break, and it’s where I try out Claude as a testing assistant.</p><div class="end"><a class="btn" href="https://github.com/engrmjdc/playwright-ecommerce-testing">View the repository</a></div></div>
+<div class="w"><div class="res"><div><strong>45/47</strong><p>45 passed, 2 skipped<br>Chromium, December 21, 2026</p></div><div><div class="run" id="run" aria-hidden="true"></div><div class="areas" id="areas" role="group" aria-label="What the tests cover"></div><p id="read" aria-live="polite"></p></div></div></div>
+<section class="w"><h2>What it caught</h2><div class="find"><figure><div class="shot"><img src="../main/img/inventory.png" alt="Demo shop page with its Swag Labs title outlined"><i></i></div><figcaption>SauceDemo, a public practice shop. Real screenshot from the test suite.</figcaption></figure>
+<ul class="three"><li><h3>Found: this title isn’t a title.</h3><p>It looks like the page heading. In the code it’s a plain box, so a screen reader has no main heading to find.</p></li><li><h3>Proved: no main heading on any page.</h3><p>An automated scan checks five pages against accessibility rules every time the suite runs.</p></li><li><h3>Decided: write it down, watch for new ones.</h3><p>The shop isn’t mine to fix. I documented the issue, kept it in every report, and made any new one fail the build.</p></li></ul></div></section>
+<section class="w"><h2>Where Claude helps</h2><div class="help"><div><h3>Explains a failure</h3><p>It gets the error, the page and a screenshot, then suggests a likely cause and a fix.</p></div><div><h3>Finds a moved button</h3><p>When a test loses its target, Claude suggests a new one. It counts only if it matches exactly one item.</p></div><div><h3>Looks at the screen</h3><p>It compares a screenshot with plain expectations, such as “the totals add up”.</p></div></div>
+<div class="rules"><h3>The rules I gave it</h3><ul><li>Name the cause: a shop bug, a test bug, a moved button, bad test data or an unstable environment.</li><li>Quote the evidence for every claim.</li><li>Say so when the evidence isn’t enough.</li><li>A low-confidence repair is ignored, and every repair used is logged for a person to review.</li></ul></div></section>
+<section class="w"><h2>What it doesn’t cover yet</h2><p class="lead">This is a practice shop, not client work. The saved run is Chromium only and skipped the two live Claude checks. Firefox, WebKit and a phone-size check are set up and still need a saved run.</p><div class="end"><button class="btn solid" data-cv type="button">Download résumé</button><a class="link" href="../main/gate.html#g3">Next gate: AI</a></div></section>
+</main>
+<script src="../main/sprite.js"></script><script src="../main/base.js"></script><script>
+fill('#run',D.areas.flatMap(([n,c,s])=>Array.from({length:c},()=>`<i class="${s?'sk':''}" data-n="${n}"></i>`)).join(''));
+fill('#areas',D.areas.map(a=>`<button type="button" aria-pressed="false">${a[0]}</button>`).join(''));
+const pick=n=>{const a=D.areas.find(x=>x[0]==n);$$('#run i').forEach(b=>b.classList.toggle('on',b.dataset.n==n));$$('#areas button').forEach(b=>b.setAttribute('aria-pressed',b.textContent==n));fill('#read',`${a[1]} tests, ${a[2]||'all passed'}`)};
+$$('#areas button').forEach(b=>b.onclick=()=>pick(b.textContent));
+$('#run').addEventListener('pointermove',e=>{const r=$('#run').getBoundingClientRect(),b=$$('#run i')[Math.min(46,Math.max(0,Math.floor((e.clientX-r.left)/r.width*47)))];pick(b.dataset.n)});
+pick('Checkout');
+</script></body></html>

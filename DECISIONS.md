@@ -15,3 +15,27 @@
 
 Mock-ups for reference: `mockups/hero/` and `mockups/site/`.
 - **2026-12-22:** Renamed MacCreatives to CRTVS and Cutlab to SLCE to match STSH and HRZN. The SLCE card mentions the planned Claude chat, marked as planned.
+
+## 2026-12-23: Version 1 of the proof-first redesign (approved December 23, 2026)
+
+- **Visitors:** recruiters and hiring managers first, freelance clients second. They skim for role, proof and résumé.
+- **Keep:** the release-gate idea, the film, the photo and the dark palette with green and orange. The content and proof are what change.
+- **Order:** QA work leads. The five apps become a short list with details behind a tap. The target was about 6 phone screens (it was 14.4). The approved design is 7.4.
+- **Main action:** "Download résumé" in the first screen. "Email me" stays in the header only.
+- **Case study:** one, about the AI-assisted Playwright project, built around one real finding: what the tests caught, how it was proved, what I decided.
+- **Real proof:** use real reports and screenshots with sample data. Nothing from Xerox or Accenture.
+- **Wording:** "contributed to zero critical production defect leakage", on the site and in the film. The site, film and résumé must agree. Cut any number that cannot be backed up.
+- **Ship date:** January 6, 2027.
+- **Later list:** blog, contact form, light theme, and the film. The film keeps its current version for launch and gets planned after the site is done, including the "contributed to" wording and the new ending.
+
+Must happen before it ships:
+
+- [x] The résumé PDF in `assets/` is replaced. It is the new résumé without the phone number and the claim awaiting approval.
+- [ ] Test the 47-test Playwright branch, open a pull request, and merge it after approval. `main` shows 11 tests today.
+- [x] The numbers the site uses match the new résumé.
+- [x] The "47 / 47 passed" animation is gone. The saved report from December 21, 2026 shows 45 passed and 2 skipped (the live Claude checks), on Chromium only.
+- [x] The case study describes the rules Claude follows, taken from the code. It shows no Claude results until a real run is recorded, and never sample results without a label.
+
+- **Direction chosen: "The Release Gate"** (`mockups/main/gate.html`), with the photo in full colour. The Test Report and The Case File were not chosen.
+- **Key screens approved:** main page, Playwright case study, page not found, and film error (`mockups/key/`). Onboarding, settings and account deletion do not apply, because the site has no accounts or saved data.
+- **Built on `redesign/release-gate`:** the app animations, longer job bullets, "From circuits to AI" story and section menu are not in the approved design, so they are off the page. The app logos were kept.

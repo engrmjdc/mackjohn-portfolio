@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" class="page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing a shop from login to checkout | Mack John Dela Cruz</title>
+  <meta name="description" content="Case study: 47 Playwright end-to-end tests for a demo shop, the accessibility problem they caught, and the rules Claude follows as a testing assistant.">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Testing a shop from login to checkout | Mack John Dela Cruz">
+  <meta property="og:description" content="A Playwright case study: what the tests cover, what they caught and what they do not cover yet.">
+  <meta property="og:url" content="https://engrmjdc.github.io/mackjohn-portfolio/playwright.html">
+  <meta property="og:image" content="https://engrmjdc.github.io/mackjohn-portfolio/assets/media/mack-john-portfolio-poster.jpg?v=gate">
+  <link rel="canonical" href="https://engrmjdc.github.io/mackjohn-portfolio/playwright.html">
+  <link rel="icon" href="assets/test-path.svg?v=mono" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap">
+  <link rel="stylesheet" href="styles.css?v=gate5">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="site.js?v=gate5" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="w"><a class="name" href="./">Engr. Mack John Dela Cruz, ECE</a><a class="btn" href="mailto:mjdelacruz.work@gmail.com">Email me</a></div></header>
+
+<main class="study" id="main">
+<div class="open w">
+  <a class="link" href="./#ui">Back to the UI gate</a>
+  <h1>Testing a shop from login to checkout.</h1>
+  <p class="lead">My public Playwright project. It checks the parts of an online shop that cost money when they break, and it’s where I try out Claude as a testing assistant.</p>
+  <div class="acts"><a class="btn" href="https://github.com/engrmjdc/playwright-ecommerce-testing">View the repository</a></div>
+</div>
+
+<div class="result w">
+  <div><strong>45/47</strong><p>45 passed, 2 skipped<br>Chromium, December 21, 2026</p></div>
+  <div><div class="bars" aria-hidden="true"></div><div class="areas" role="group" aria-label="What the tests cover"></div><p id="read" aria-live="polite"></p></div>
+</div>
+
+<section class="w">
+  <h2>What it caught</h2>
+  <div class="find">
+    <figure><div class="crop"><img src="assets/media/shop-product-list.webp" width="1280" height="720" alt="Demo shop page with its Swag Labs title outlined"><i></i></div><figcaption>SauceDemo, a public practice shop. Real screenshot from the test suite.</figcaption></figure>
+    <ul class="steps">
+      <li><h3>Found: this title isn’t a title.</h3><p>It looks like the page heading. In the code it’s a plain box, so a screen reader has no main heading to find.</p></li>
+      <li><h3>Proved: no main heading on any page.</h3><p>An automated scan checks five pages against accessibility rules every time the suite runs.</p></li>
+      <li><h3>Decided: write it down, watch for new ones.</h3><p>The shop isn’t mine to fix. I documented the issue, kept it in every report, and made any new one fail the build.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="w">
+  <h2>Where Claude helps</h2>
+  <div class="help">
+    <div><h3>Explains a failure</h3><p>It gets the error, the page and a screenshot, then suggests a likely cause and a fix.</p></div>
+    <div><h3>Finds a moved button</h3><p>When a test loses its target, Claude suggests a new one. It counts only if it matches exactly one item.</p></div>
+    <div><h3>Looks at the screen</h3><p>It compares a screenshot with plain expectations, such as “the totals add up”.</p></div>
+  </div>
+  <div class="rules">
+    <h3>The rules I gave it</h3>
+    <ul>
+      <li>Name the cause: a shop bug, a test bug, a moved button, bad test data or an unstable environment.</li>
+      <li>Quote the evidence for every claim.</li>
+      <li>Say so when the evidence isn’t enough.</li>
+      <li>A low-confidence repair is ignored, and every repair used is logged for a person to review.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="w">
+  <h2>What it doesn’t cover yet</h2>
+  <p class="lead">This is a practice shop, not client work. The saved run is Chromium only and skipped the two live Claude checks. Firefox, WebKit and a phone-size check are set up and still need a saved run.</p>
+  <div class="acts"><a class="btn solid" href="assets/mack-john-dela-cruz-resume.pdf?v=gate5" download="mack-john-dela-cruz-resume.pdf">Download résumé</a><a class="link" href="./#ai">Next gate: AI</a></div>
+</section>
+</main>
+</body>
+</html>

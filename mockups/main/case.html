@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mock-up: The Case File</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap"><link rel="stylesheet" href="base.css">
+<style>
+:root{--body:Archivo,system-ui,sans-serif}
+.w{width:min(100% - 2.5rem,90rem);margin-inline:auto}
+header .w{display:flex;align-items:center;gap:.5rem;min-height:4.5rem}header .me{display:flex;align-items:center;gap:.75rem;margin-right:auto;line-height:1.25;font-weight:600}header img{width:2.75rem;height:2.75rem;border-radius:50%;object-fit:cover;object-position:50% 10%;filter:grayscale(1)}
+h1,h2{font-stretch:68%;font-weight:800;letter-spacing:-.02em;line-height:.88;text-wrap:balance}
+.intro{display:flex;gap:1rem 2.5rem;align-items:center;justify-content:space-between;padding-block:1rem 1.5rem}.intro p{max-width:58ch;color:var(--soft)}.intro p b{color:var(--ink);font-weight:600}.intro div{display:flex;gap:.5rem;flex-wrap:wrap}
+.case{border-block:1px solid var(--line);display:grid;grid-template-columns:1.1fr 1fr;height:max(34rem,calc(100vh - 11.5rem))}
+.say{display:flex;flex-direction:column;padding:2.25rem 2.5rem 2rem max(1.25rem,calc((100vw - 90rem)/2));min-width:0}
+.say h2{font-size:clamp(3.25rem,min(8vw,14.5vh),9rem)}.say .p{margin-top:1.5rem;font-size:1.1875rem;color:var(--soft);max-width:44ch;min-height:7em}
+.in{animation:in .28s var(--out)}@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.steps{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.steps button{border-top:3px solid var(--line);min-height:3.25rem;padding:.625rem 0;color:var(--dim);font-weight:600}.steps [aria-current]{border-color:var(--c);color:var(--ink)}
+.see{position:relative;overflow:hidden;background:#fff}.cam{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .7s var(--out)}.cam img{width:100%;max-width:none}
+.mark{position:absolute;border:3px solid #c2410c;border-radius:4px;box-shadow:0 0 0 200vmax rgba(11,11,13,.5);opacity:0;transition:opacity .25s .3s}.mark.on{opacity:1}
+.tag{position:absolute;left:1rem;bottom:1rem;right:1rem;width:max-content;max-width:calc(100% - 2rem);background:var(--bg);border-radius:10px;padding:.75rem 1rem;font-size:.9375rem;overflow-wrap:anywhere}
+.pick{display:grid;grid-template-columns:repeat(3,1fr)}.pick button{padding:1.25rem 1.25rem 1.25rem 0;border-bottom:1px solid var(--line);color:var(--soft);min-height:5rem}.pick button b{display:block;font-stretch:80%;font-size:1.375rem;line-height:1.1;color:var(--soft)}.pick [aria-pressed=true] b{color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.3em;text-decoration-color:var(--c)}
+.pick span{font-size:.9375rem;display:block;margin-top:.5rem}
+section.s{padding-top:4.5rem}.s h2{font-size:clamp(3rem,7vw,6.5rem);margin-bottom:1.5rem}
+.job{display:grid;grid-template-columns:1fr 1.4fr;gap:.25rem 3rem;padding:1.5rem 0;border-top:1px solid var(--line)}.job h3{font-size:1.5rem;font-stretch:85%;line-height:1.15}.job p{color:var(--soft);font-size:1.0625rem}
+.names details{border-top:1px solid var(--line)}.names summary{display:flex;align-items:baseline;gap:1.25rem;padding:.625rem 0;min-height:3.5rem}.names summary b{font-stretch:68%;font-weight:800;font-size:clamp(2.25rem,5vw,4.5rem);line-height:1;transition:transform .2s var(--out)}.names summary span{color:var(--soft)}.names details[open] b{color:var(--ok)}@media(hover:hover){.names summary:hover b{transform:translateX(.5rem)}}.names p{color:var(--soft);max-width:60ch;padding-bottom:1rem}
+.sk{columns:2;column-gap:3rem;margin-top:1rem}.sk li{break-inside:avoid;padding:.75rem 0;color:var(--soft)}.sk b{color:var(--ink)}
+.bye{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem}
+@media(max-width:860px){.intro{display:block;padding-top:.25rem}.intro div{margin-top:1rem}.case{display:flex;flex-direction:column;height:auto}.see{height:15rem;order:-1}.say{padding:1.5rem 1.25rem 1rem}#txt{min-height:19.5rem}.say h2{font-size:3.5rem}.intro .btn{padding:0 .875rem;font-size:.9375rem}.say .p{font-size:1.0625rem;margin-top:1rem;min-height:0}.pick{grid-template-columns:1fr}.pick button{padding-block:.75rem;min-height:0}.pick span{margin-top:.25rem}.job{grid-template-columns:1fr}.names summary{display:block}.names summary span{display:block;margin-top:.25rem}.sk{columns:1}section.s{padding-top:3.25rem}header .me{font-size:.9375rem}}
+</style></head><body>
+<header><div class="w"><div class="me"><img src="../../assets/mack-john-portrait.jpg" alt="Mack John Dela Cruz">Engr. Mack John Dela Cruz, ECE</div><button class="icon" data-motion></button><a class="btn" href="mailto:mjdelacruz.work@gmail.com">Email me</a></div></header>
+<main><h1 class="sr">Mack John Dela Cruz: I test every step between a build and a release.</h1>
+<div class="intro w"><p><b>I test every step between a build and a release.</b> AI Test Engineer and QA Automation Engineer, Philippines. Here is how I work, one case at a time.</p><div><button class="btn solid" data-cv type="button">Download résumé</button><button class="btn" data-film type="button">Watch film, 49 s</button></div></div>
+<div class="case" id="case"><div class="say"><div id="txt" aria-live="polite"></div><div class="steps" id="steps"></div></div><div class="see"><div class="cam"><img src="img/inventory.png" alt=""><div class="mark"></div></div><p class="tag" id="tag"></p></div></div>
+<div class="pick w" id="pick" role="group" aria-label="Choose a case"></div>
+<section class="s w"><h2>Where I test</h2><div id="jobs"></div><ul class="sk" id="sk"></ul><div data-strip style="margin-top:1.5rem"></div></section>
+<section class="s w"><h2>Apps I build</h2><div class="names" id="apps"></div></section>
+<section class="s w"><h2>Trained to doubt</h2><div id="creds"></div></section>
+<section class="s w"><h2>Want to talk?</h2><div class="bye"><button class="btn solid" data-cv type="button">Download résumé</button><a class="link" href="https://www.linkedin.com/in/mackjohn-delacruz/">LinkedIn</a><a class="link" href="https://github.com/engrmjdc">GitHub</a></div></section></main>
+<script src="sprite.js"></script><script src="base.js"></script><script>
+const inv=['img/inventory.png',1280,720,'Demo shop product list'],chk=['img/checkout-overview-summary.png',1280,896,'Demo shop checkout summary'];
+const title=[565,8,150,42],sort=[1030,64,235,42],tot=[5,608,200,100];
+const C=[
+{n:'The missing heading',k:'Accessibility, public code',c:'#f0a06a',i:inv,s:[
+ ['Found','This title isn’t a title.','“Swag Labs” looks like the page heading. In the code it’s a plain box, so a screen reader has no main heading to find.',title,'Demo shop, tested in my public Playwright project'],
+ ['Proved','No main heading on any page.','An automated scan checks five pages against accessibility rules every time the suite runs.',null,'Rule: page-has-heading-one'],
+ ['Decided','Write it down. Watch for new ones.','It’s a third-party demo, so I can’t fix it. I documented it, kept it in every report, and made any new issue fail the build.',title,'Listed as a known issue in the test code']]},
+{n:'The $43.18 question',k:'Checkout, public code',c:'#8fd3a8',i:chk,s:[
+ ['Asked','Does the total add up?','A backpack at $29.99 and a bike light at $9.99. Tax is 8%. A wrong cent here is a real problem for a shop.',null,'Real screenshot from the suite'],
+ ['Tested','Four baskets. Every cent.','One item, two items, three items and the whole catalog. Each total is worked out separately, then compared with the page.',tot,'Item total $39.98, tax $3.20'],
+ ['Result','It adds up.','All four baskets passed in the saved run from December 21, 2026.',tot,'Total: $43.18']]},
+{n:'The renamed button',k:'AI-assisted, live run not recorded yet',c:'#f0a06a',i:inv,s:[
+ ['Broke','The test can’t find the menu.','A planned drill: the sort menu’s label in the code changes, as it might in a new release, and the test loses it.',sort,'Looking for: sort-products-select'],
+ ['Suggested','Claude looks for the match.','It reads what is on the page and what the menu is for, then suggests a replacement.',sort,'Built. The live run still has to be recorded'],
+ ['Decided','A person makes the fix.','A suggestion counts only if it matches exactly one item. It’s logged, so I can review it and update the test.',null,'My rule: a repair is never silent']]}];
+let c=0,s=0;const see=$('.see'),cam=$('.cam'),im=$('img',cam),mk=$('.mark');
+const frame=()=>{const[u,W,H]=C[c].i,m=C[c].s[s][3],w=see.clientWidth,h=see.clientHeight,base=Math.max(w/W,h/H);let z=m?Math.min(Math.max(base,w/(m[2]*2.2)),2.2):base;const cx=m?m[0]+m[2]/2:c==1?W*.3:W/2,cy=m?m[1]+m[3]/2:H/2;cam.style.width=W+'px';const cl=(v,lo)=>Math.min(0,Math.max(lo,v));cam.style.transform=`translate(${cl(w/2-cx*z,w-W*z)}px,${cl(h/2-cy*z,h-H*z)}px) scale(${z})`;mk.classList.toggle('on',!!m);if(m)Object.assign(mk.style,{left:m[0]+'px',top:m[1]+'px',width:m[2]+'px',height:m[3]+'px'})};
+const show=()=>{const k=C[c],t=k.s[s];document.body.style.setProperty('--c',k.c);if(im.getAttribute('src')!=k.i[0])im.src=k.i[0];im.alt=k.i[3];fill('#txt',`<div class="in"><h2>${t[1]}</h2><p class="p">${t[2]}</p></div>`);fill('#tag',t[4]);$$('#steps button').forEach((b,i)=>{b.textContent=k.s[i][0];i==s?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});$$('#pick button').forEach((b,i)=>b.setAttribute('aria-pressed',i==c));frame()};
+fill('#steps','<button type="button"></button>'.repeat(3));fill('#pick',C.map(k=>`<button type="button"><b>${k.n}</b><span>${k.k}</span></button>`).join(''));
+$$('#steps button').forEach((b,i)=>b.onclick=()=>{s=i;show()});$$('#pick button').forEach((b,i)=>b.onclick=()=>{c=i;s=0;show();$('#case').scrollIntoView({behavior:calm?'auto':'smooth',block:'nearest'})});
+addEventListener('resize',frame);show();
+fill('#jobs',D.jobs.map(j=>`<div class="job"><div><h3>${j[0]}</h3><p>${j[1]}, ${j[2]}</p></div><p>${j[3]}</p></div>`).join(''));
+fill('#sk',D.skills.map(x=>`<li><b>${x[0]}.</b> ${x[1]}</li>`).join(''));
+fill('#apps',D.apps.map(a=>`<details name="apps"><summary><b>${a[0]}</b><span>${a[1]}</span></summary><p>${a[2]} ${a[3]}</p></details>`).join(''));
+fill('#creds',D.creds.map(x=>`<div class="job"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join(''));
+</script></body></html>

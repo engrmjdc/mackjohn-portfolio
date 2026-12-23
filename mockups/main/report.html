@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mock-up: The Test Report</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="base.css">
+<style>
+:root{--body:"Schibsted Grotesk",system-ui,sans-serif}
+.page{display:grid;grid-template-columns:22rem minmax(0,1fr);max-width:88rem;margin:auto}
+aside{position:sticky;top:0;height:100vh;padding:2rem 2rem 6rem;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:1.25rem;overflow:auto}
+.who{display:flex;gap:.875rem;align-items:center}.who img{width:4.5rem;height:4.5rem;border-radius:12px;object-fit:cover;object-position:50% 15%;filter:grayscale(1)}
+.who b{display:block;line-height:1.3}.who span{color:var(--soft);font-size:.9375rem}
+h1{font-size:2rem;line-height:1.1;letter-spacing:-.035em;font-weight:600;text-wrap:balance}
+aside>p{color:var(--soft)}.acts{display:flex;flex-wrap:wrap;gap:.5rem}
+.filmbtn{display:flex;align-items:center;gap:.75rem;border:1px solid var(--line);border-radius:12px;padding:.5rem;font-weight:500;width:100%}.filmbtn img{width:6rem;border-radius:7px}
+.facts{margin-top:auto;font-size:.9375rem;color:var(--soft)}.facts li{padding:.5rem 0;border-top:1px solid var(--line)}.facts b{color:var(--ink);font-weight:500;display:block}
+main{padding:2rem 2.5rem 4rem;min-width:0}
+.bar{display:flex;justify-content:flex-end;gap:.5rem;margin-bottom:2rem}
+.sum{display:grid;grid-template-columns:auto 1fr;gap:.25rem 1.5rem;align-items:end;margin-bottom:1.5rem}
+.sum strong{font-size:clamp(4rem,9vw,7.5rem);line-height:.85;letter-spacing:-.06em;font-weight:600;font-variant-numeric:tabular-nums}
+.sum p{max-width:32ch;color:var(--soft)}.sum p b{color:var(--ink);font-weight:500}
+.run{touch-action:pan-y;display:flex;gap:3px;height:2.75rem;margin-bottom:.75rem}.run button{flex:1;min-width:0;border-radius:3px;background:var(--ok);opacity:.62;padding:0;transform-origin:bottom;transition:opacity .15s;animation:up .5s var(--out) both;animation-delay:calc(var(--i)*9ms)}.run .sk{background:repeating-linear-gradient(135deg,var(--flag) 0 3px,transparent 3px 7px)}.run .on,.run button:hover{opacity:1}
+@keyframes up{from{transform:scaleY(0)}}
+.read{min-height:1.6rem;color:var(--soft);margin-bottom:3rem}.read b{color:var(--ink);font-weight:500}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:.375rem;padding:.75rem 0;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.tabs button{min-height:2.75rem;padding:0 1rem;border-radius:9px;color:var(--soft);white-space:nowrap;font-weight:500}.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.row{border-bottom:1px solid var(--line)}.row[hidden]{display:none}
+.row summary{display:grid;grid-template-columns:7rem 1fr 10rem 1.25rem;gap:1rem;align-items:center;min-height:4.5rem;padding:.75rem 0}
+.row summary>span:first-child{color:var(--dim)}.row h3{font-size:1.125rem;font-weight:500;line-height:1.35;letter-spacing:-.01em}
+.lv{font-size:.9375rem;color:var(--soft)}.lv.pub{color:var(--ok)}
+.row summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--soft);transition:transform .2s var(--out)}.row[open] summary::after{transform:rotate(45deg)}
+@media(hover:hover){.row summary:hover h3{text-decoration:underline;text-decoration-color:#6a6a73;text-underline-offset:.25em}}
+.ev{padding:0 0 1.75rem 8rem;color:var(--soft);max-width:62rem}.ev p{max-width:62ch}.ev img{border-radius:10px;margin-top:1rem;width:min(100%,34rem)}.ev figcaption{font-size:.875rem;color:var(--dim);margin-top:.5rem}
+h2{font-size:1.5rem;letter-spacing:-.025em;font-weight:600;margin:4rem 0 .75rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 2.5rem}.pair dt{font-weight:500;padding-top:.875rem;border-top:1px solid var(--line)}.pair dd{color:var(--soft);padding-bottom:.875rem}
+.end{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+@media(max-width:900px){.page{display:block}aside{position:static;height:auto;border:0;padding:1rem 1.25rem 0;overflow:visible}main{padding:2rem 1.25rem 2rem}.bar{display:none}.facts{margin:0}
+.row summary{grid-template-columns:1fr 1.25rem;gap:.125rem 1rem;padding:.875rem 0}.row summary>span:first-child{display:none}.row h3{font-size:1.0625rem}.lv{grid-row:2}.row summary::after{grid-row:1/3;grid-column:2}.ev{padding-left:0}.sum{grid-template-columns:1fr;gap:.875rem}.run{gap:2px}.pair{grid-template-columns:1fr}h2{margin-top:3rem}}
+.wh{display:flex;align-items:center}.mob{display:none}@media(max-width:900px){.mob{display:flex;margin-left:auto}.icon.mob{display:grid}}
+</style></head><body><div class="page">
+<aside><div class="who"><img src="../../assets/mack-john-portrait.jpg" alt="Mack John Dela Cruz"><div><b>Engr. Mack John Dela Cruz, ECE</b><span>Philippines</span></div><a class="btn mob" href="mailto:mjdelacruz.work@gmail.com">Email me</a></div>
+<h1>I test every step between a build and a release.</h1><p>AI Test Engineer and QA Automation Engineer. Manual QA, API testing and UI automation for web apps, AI voice agents and AI-powered CRMs.</p>
+<div class="acts"><button class="btn solid" data-cv type="button">Download résumé</button></div>
+<button class="filmbtn" data-film type="button"><img src="../../assets/media/mack-john-portfolio-poster.jpg" alt=""><span>Watch the film, 49 s</span></button>
+<ul class="facts" id="facts"></ul></aside>
+<main><div class="bar"><button class="icon" data-motion></button><a class="btn" href="mailto:mjdelacruz.work@gmail.com">Email me</a></div>
+<section aria-label="Latest saved test run"><div class="sum"><strong>45/47</strong><p><b>45 passed, 2 skipped.</b> My Playwright suite for a demo shop, run on Chromium on December 21, 2026.</p></div>
+<div class="run" id="run"></div><p class="read" id="read" aria-live="polite">Tap or slide across the bars to see what each one tested.</p></section>
+<div class="tabs" role="group" aria-label="Filter the work" id="tabs"></div><div id="rows"></div>
+<h2>Apps I build</h2><div id="apps"></div>
+<h2 class="wh">What I work with<button class="icon mob" data-motion></button></h2><dl class="pair" id="skills"></dl><div data-strip style="margin-top:1.5rem"></div>
+<h2>Experience</h2><div id="jobs"></div>
+<div class="end"><button class="btn solid" data-cv type="button">Download résumé</button><a class="link" href="https://www.linkedin.com/in/mackjohn-delacruz/">LinkedIn</a><a class="link" href="https://github.com/engrmjdc">GitHub</a></div>
+</main></div>
+<script src="sprite.js"></script><script src="base.js"></script><script>
+const R=[
+['UI','47 end-to-end tests for an online shop','Public code',`<p>Login, cart, checkout totals, accessibility and visual checks. When a test fails, Claude can explain why and suggest a fix. The two live Claude checks were skipped in this run because they need an API key.</p><figure><img src="img/checkout-overview-summary.png" alt="Demo shop checkout showing two items and a total of $43.18"><figcaption>Real baseline screenshot from the suite. The shop is SauceDemo, a public practice site.</figcaption></figure><a class="link" href="${REPO}">View the repository</a>`],
+['Manual','100+ regression scenarios for AI voice agents','Xerox',`<p>Inbound and outbound calls, covering functional, negative, boundary and exploratory testing.</p>`],
+['AI','Checking that voice agents only say what they can support','Xerox',`<p>I read transcripts for grounding, intent and policy compliance, then verify transfers, callbacks and dispositions.</p>`],
+['API','Contact-enrollment API tests in Postman','Xerox',`<p>HMAC authentication, invalid inputs, sequence references, duplicate requests and idempotency.</p>`],
+['Release','Contributed to zero critical production defect leakage','Accenture',`<p>I designed 100+ scenarios and 150+ test cases for an insurance application, and checked backend data with SQL and SOQL.</p>`],
+['AI','AI-Assisted Test Results Validator','Tool I built',`<p>A Microsoft Copilot workflow for evidence checks, human review, overrides and revalidation. Shown at the ITC Evolve Showcase of Innovation.</p>`],
+['Manual','Python Test Evidence Recorder','Tool I built',`<p>Captures and annotates screenshots, and packages test cases, transcripts and tags into structured PDFs.</p>`],
+['AI','Prompt injection and guardrail testing','Tool I built',`<p>Authorized internal testing during an AI security hackathon, with findings and regression recommendations.</p>`],
+['UI','Affiliate content automation','Public code',`<p>Product rows in a sheet become drafts with Gemini. A person reviews every one.</p><a class="link" href="https://github.com/engrmjdc/affiliate-content-automation-n8n">View the repository</a>`]];
+R[7][2]='Hackathon';
+const row=(a,h,l,b)=>`<details class="row" data-a="${a}"><summary><span>${a}</span><h3>${h}</h3><span class="lv ${l=='Public code'?'pub':''}">${l}</span></summary><div class="ev">${b}</div></details>`;
+fill('#rows',R.map(r=>row(...r)).join(''));$('.row').open=true;
+const T=['All','Manual','API','UI','AI','Release'];fill('#tabs',T.map((t,i)=>`<button type="button" aria-pressed="${!i}">${t}</button>`).join(''));
+$$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#rows .row').forEach(r=>r.hidden=b.textContent!='All'&&r.dataset.a!=b.textContent)});
+let i=0;fill('#run',D.areas.flatMap(([n,c,s])=>Array.from({length:c},(_,k)=>`<button type="button" class="${s?'sk':''}" style="--i:${i++}" data-n="${n}" tabindex="${k?-1:0}" aria-label="${n}, ${c} tests, ${s||'passed'}"></button>`)).join(''));
+const pick=n=>{const a=D.areas.find(x=>x[0]==n);$$('#run button').forEach(b=>b.classList.toggle('on',b.dataset.n==n));fill('#read',`<b>${n}</b>: ${a[1]} tests, ${a[2]||'all passed'}`)};
+$('#run').addEventListener('click',e=>e.target.dataset.n&&pick(e.target.dataset.n));$('#run').addEventListener('pointerover',e=>e.pointerType=='mouse'&&e.target.dataset.n&&pick(e.target.dataset.n));
+$('#run').addEventListener('pointermove',e=>{const r=$('#run').getBoundingClientRect(),b=$$('#run button')[Math.min(46,Math.max(0,Math.floor((e.clientX-r.left)/r.width*47)))];pick(b.dataset.n)});
+fill('#facts',D.creds.map(c=>`<li><b>${c[0]}</b>${c[1]}</li>`).join(''));
+fill('#apps',D.apps.map(a=>row(a[0],a[1],a[0],`<p>${a[2]}</p><p>${a[3]}</p>`)).join(''));
+fill('#skills',D.skills.map(s=>`<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join(''));
+fill('#jobs',D.jobs.map(j=>row(j[2].slice(-4)=='sent'?'Now':'Before',`${j[0]}, ${j[1]}`,j[2],`<p>${j[3]}</p>`)).join(''));
+</script></body></html>
