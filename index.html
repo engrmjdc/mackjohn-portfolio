@@ -17,10 +17,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap">
   <link rel="stylesheet" href="styles.css?v=gate6">
-  <link rel="stylesheet" href="scenes.css?v=gate6">
+  <link rel="stylesheet" href="scenes.css?v=gate7">
   <script>document.documentElement.classList.add("js")</script>
   <script src="site.js?v=gate6" defer></script>
-  <script src="scenes.js?v=gate6" defer></script>
+  <script src="scenes.js?v=gate7" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -96,7 +96,12 @@
         <div class="answer" role="status"><div class="code">401</div><div><h3>Not signed correctly</h3><p class="why">The request is refused before anything is read.</p><p class="pass">Test passed</p></div></div>
       </div>
     </div>
-    <div class="acts" style="margin:0"><a class="btn" href="#ui">Pass to UI</a><span class="note">Sample API, not a client’s. Choose a test to send it.</span></div>
+    <div class="db panel">
+      <div class="ask"><h3>Then I check what the database saved.</h3><pre class="sql" tabindex="0" aria-label="SQL query"></pre><button class="btn solid" type="button" data-run>Run the query</button></div>
+      <div class="saved" role="status"></div>
+      <p class="where">Backend data checks with SQL and SOQL, Accenture</p>
+    </div>
+    <div class="acts" style="margin:0"><a class="btn" href="#ui">Pass to UI</a><span class="note">Sample API and data, not a client’s. Choose a test, then run the query.</span></div>
   </section>
 
   <section class="gate w" id="ui">

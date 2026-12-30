@@ -95,6 +95,16 @@
 .answer .pass { color: var(--ok); font-weight: 600; }
 .sent { font: 500 1rem/1.5 var(--body); color: var(--soft); overflow-wrap: anywhere; } .sent mark { background: none; color: var(--flag); font-weight: 600; }
 
+.db { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 2.5rem; padding: 2rem 2.25rem; }
+.db > *, .ask > * { min-width: 0; }
+.db h3 { font: 800 1.75rem/1.1 var(--head); letter-spacing: -.03em; text-wrap: balance; }
+.sql { margin: 1.25rem 0; font: 500 1.0625rem/1.7 ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; } .sql b { color: var(--ok); font-weight: 600; }
+.saved { display: grid; align-content: center; gap: 1.25rem; min-height: 11.5rem; padding: 1.25rem 1.5rem; border-radius: 16px; background: #1d1d21; color: var(--soft); }
+.saved table { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+.saved th { font-weight: 500; color: var(--soft); border-bottom: 1px solid #3a3a42; } .saved th, .saved td { padding: .5rem .75rem .5rem 0; } .saved td { color: var(--ink); font-weight: 600; }
+.saved .pass { color: var(--ok); font-weight: 600; font-size: 1.1875rem; }
+.db .where { grid-column: 1 / -1; margin: 0; }
+
 /* UI: a real bug, replayed */
 #ui { grid-template-columns: 1fr 1.6fr; gap: 3rem; }
 @media (min-width: 861px) { #ui h2 { font-size: clamp(2.5rem, 3.9vw, 3.5rem); } }
@@ -247,6 +257,7 @@
   .api { gap: 0; } .api .cases { border-right: 0; border-bottom: 1px solid var(--line); grid-template-columns: 1fr 1fr; }
   .api .cases button { min-height: 3rem; padding: .375rem .75rem; line-height: 1.25; }
   .wire { padding: 1.25rem; min-height: 23rem; align-content: start; }
+  .db { grid-template-columns: 1fr; padding: 1.25rem; } .db h3 { font-size: 1.5rem; } .sql { font-size: 1rem; } .saved { padding: 1rem; }
   .line > b { width: 4.5rem; } .line .run { left: 4.5rem; right: 4.5rem; }
   .code { font-size: 5.5rem; }
   .gate .acts > .btn:not(.solid):not([data-again]) { display: none; } /* the rail above does this job on phones */
@@ -263,5 +274,5 @@
 }
 @media (max-width: 1180px) and (min-width: 861px) { .hero .world { left: 48%; } .hero .hall { --s: .62; } }
 @media (max-width: 860px) and (min-width: 600px) { .hero .hall { --s: .76; height: 34rem; } }
-@media (max-width: 350px) { .hero .hall { --s: .39; } }
+@media (max-width: 350px) { .hero .hall { --s: .39; } .saved table { font-size: .875rem; } .saved th, .saved td { padding-right: .5rem; } }
 @media (min-width: 1181px) and (max-width: 1420px) { .hero .hall { --s: .84; } .hero .world { left: 46%; top: 57%; } .hero .photo { width: 10.5rem; } }

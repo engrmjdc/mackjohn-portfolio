@@ -29,8 +29,31 @@ const press = (list, on) => list.forEach(b => b.setAttribute('aria-pressed', b =
   const show = ([, code, title, text]) => {
     $('.code').textContent = code; $('h3', answer).textContent = title; $('.why').textContent = text;
   };
+  // The matching database check: table, condition, columns, saved row (or none), and what it proves
+  const SAVED = [
+    ['contacts', "email = 'test@example.com'", ['id', 'email', 'status'], null, 'Nothing was saved.'],
+    ['contacts', "email = 'not-an-email'", ['id', 'email', 'status'], null, 'The bad data never got in.'],
+    ['enrollments', 'sequence_id = 999', ['id', 'contact_id', 'sequence_id'], null, 'No stray enrollment was saved.'],
+    ['enrollments', 'contact_id = 1042', ['id', 'contact_id', 'sequence_id'], [77, 1042, 12], 'One enrollment, not two.'],
+    ['contacts', "email = 'test@example.com'", ['id', 'email', 'status'], [1042, 'test@<wbr>example.com', 'active'], 'No duplicate was saved.'],
+  ];
+  const saved = $('.saved');
+  let picked = 0;
+  const ask = i => {
+    const [table, where, cols] = SAVED[picked = i];
+    $('.sql').innerHTML = `<b>SELECT</b> ${cols.join(', ')}\n<b>FROM</b> ${table}\n<b>WHERE</b> ${where};`;
+    saved.className = 'saved'; saved.innerHTML = '<p>Run the query to see what was saved.</p>';
+  };
+  $('[data-run]').addEventListener('click', () => {
+    const [, , cols, row, proof] = SAVED[picked], cells = (list, tag) => `<tr>${list.map(v => `<${tag}>${v}</${tag}>`).join('')}</tr>`;
+    saved.className = 'saved ran';
+    saved.innerHTML = `<table><thead>${cells(cols, 'th scope="col"').replaceAll('</th scope="col">', '</th>')}</thead><tbody>${row ? cells(row, 'td') : `<tr><td colspan="${cols.length}">No rows</td></tr>`}</tbody></table><p class="pass">${row ? '1 row' : '0 rows'}. ${proof}</p>`;
+    if (!calm.matches && !document.body.classList.contains('paused')) $$('tbody tr, .pass', saved).forEach((el, i) =>
+      el.animate({ transform: ['translateY(14px)', 'none'], opacity: [0, 1] }, { duration: 320, delay: i * 140, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }));
+  });
   const send = async i => {
     const mine = ++turn, c = CASES[i];
+    ask(i);
     press(buttons, buttons[i]);
     $('.sent').innerHTML = c[0];
     if (!calm.matches && !document.body.classList.contains('paused')) {
@@ -46,7 +69,7 @@ const press = (list, on) => list.forEach(b => b.setAttribute('aria-pressed', b =
     answer.animate({ opacity: 1 }, { duration: 200, fill: 'forwards' });
   };
   buttons.forEach((b, i) => b.addEventListener('click', () => send(i)));
-  press(buttons, buttons[0]); $('.sent').innerHTML = CASES[0][0]; show(CASES[0]);
+  press(buttons, buttons[0]); $('.sent').innerHTML = CASES[0][0]; show(CASES[0]); ask(0);
 }
 
 // UI: replay of the real checkout bug. Positions are in the 1280 px wide screenshots.
